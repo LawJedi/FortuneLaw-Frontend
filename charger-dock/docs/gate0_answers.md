@@ -1,0 +1,25 @@
+# Gate 0: Your Answers (2026-12-23)
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | Phone | iPhone 18 Pro Max |
+| 2 | Case | Mous Limitless, Dark Sand, for iPhone 18 Pro Max / 17 Pro Max. Qi2 certified, MagSafe compatible |
+| 3 | Watch | Apple Watch Ultra 3, 49 mm titanium |
+| 4 | Band | Milanese / metal loop, stays closed |
+| 5 | AirPods | AirPods Pro 3 |
+| 6 | Location | Nightstand on your left as you lie in bed |
+| 7 | Reach | Right hand for both phone and watch |
+| 8 | Chargers owned | None. Buy what is needed |
+| 9 | Outlet | Power strip already at the nightstand |
+| 10 | Materials | Walnut for the wood. Metal undecided, leaning gunmetal |
+| 11 | Size | Compact: about 200 x 100 mm (8 x 4 in) footprint or less |
+| 12 | Puck retention | Decide after Gate 3 coupons: test screw clamp and thin front lip side by side |
+
+## What these answers change
+
+- **Phone dimensions are all MEASURE.** I have no trustworthy numbers for the iPhone 18 Pro Max. The Mous listing covers both the 17 and 18 Pro Max, which hints the bodies are close, but that is a hint and not a dimension.
+- **Metal band near a charger.** A closed metal loop has to pass around the watch mount, and it will rub the dock. The watch position needs a soft landing (leather or cork) wherever the band touches. If the band has a magnetic clasp, note that on the sheet.
+- **Gunmetal.** Three honest ways to get it, to be compared in Gate 1: dark-anodized aluminum (light, needs hidden ballast), chemically darkened brass or bronze (heavy, ages), or a dark coating on non-magnetic stainless (heaviest per size, costliest to machine).
+- **Compact footprint versus "does not tip".** The phone's centre must sit roughly half a phone-length above the base to spin through 360 degrees. A tall mount on a small base tips more easily, so the compact size will be paid for in dense metal. The pull-force readings (T1, T2) set how much.
+- **Layout (preliminary).** Phone at the headboard end, watch at the foot end, AirPods low in front. Reaching across with your right hand, you then never reach over the watch to get the phone, and the phone's StandBy clock is the nearest thing to your eyes. I will show both mirror settings from the in-bed view at Gate 1 before this is fixed.
+- **Measuring order.** With no chargers on hand, fill in the device rows now (P1 to P4, P6, W1 to W3, Q1, Q2). The charger rows, P5, and the pull tests wait until the chargers arrive.

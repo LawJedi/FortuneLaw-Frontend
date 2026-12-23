@@ -12,6 +12,9 @@ MEASURE = None
 
 # ---- Layout ---------------------------------------------------------------
 MIRROR = False          # one switch flips the whole dock left-for-right
+# Preliminary (Gate 0 answers): nightstand on owner's LEFT, right hand reaches
+# across -> phone at headboard end, watch at foot end.  Confirm at Gate 1.
+FOOTPRINT_MAX = (200.0, 100.0)  # owner's 'compact' limit, width x depth
 
 # ---- Phone / AirPods puck (Apple MagSafe Charger) --------------------------
 # Maker-reported, NOT from Apple.  Used for early sketches only; replaced by
@@ -63,6 +66,8 @@ PULL_AIRPODS_N        = MEASURE  # sheet T4
 HOLD_SAFETY_FACTOR    = 1.5      # requirement: lift / tip / slide test
 ARM_LOAD_STRENGTH_N   = 50.0     # requirement: safety factor >= 3
 ARM_LOAD_STIFFNESS_N  = 10.0     # requirement: < 0.5 mm deflection
+
+WATCH_CABLE_LEN_M = 1.0   # Apple store 2026-12-23: only a 1 m version listed
 
 # ---- Power (verified 2026-12-23 against Apple support pages) ----------------
 PHONE_ADAPTER_MIN_W = 30   # Apple 105047: "30W or greater", 15V/2.0A or higher
