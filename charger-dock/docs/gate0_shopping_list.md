@@ -18,3 +18,20 @@ Prices and links read from Apple's US store on 2026-12-23. I have not ordered an
 - **Phone brick.** Apple requires 30 W or more and 15 V / 2.0 A. The 40 W adapter clears the wattage. I could not read its voltage table from the store page, so check the fine print on the brick for "15V" when it arrives. Any UL or ETL listed 30 W+ USB-C PD brick that lists 15 V / 2 A also qualifies.
 - **Three separate bricks, on purpose.** Apple warns that multi-port chargers can reduce output. Three single-port bricks on your existing power strip avoids that.
 - **Part numbers.** When the MagSafe chargers arrive, confirm the cable says A3502 (or A3503, A2580, A3250). Those are the ones Apple lists for 25 W.
+
+## Amazon alternative (read 2026-12-23)
+
+Prices change often. "Verified" means I opened the listing and saw the Apple Store brand page, "Shipper / Seller Amazon.com", and a model number matching Apple's own store.
+
+| Qty | Item | Price each | Link | Checked |
+|---|---|---|---|---|
+| 2 | Apple MagSafe Charger (1 m), model MGD74LL/A | $30.99 | https://www.amazon.com/dp/B0FQFKMMYB | Verified |
+| 1 | Apple Watch Magnetic Fast Charger to USB-C Cable (1 m), model ML434AM/A | $29.00 | https://www.amazon.com/dp/B0HJ9W5V7C | Verified |
+| 1 | Apple 40W Dynamic Power Adapter with 60W Max | $29.00 | https://www.amazon.com/dp/B0FQFPN3WR | Search result only; seller not confirmed |
+| 2 | Apple 20W USB-C Power Adapter | $14.99 | https://www.amazon.com/dp/B08L5M9BTJ | Search result only; seller not confirmed |
+
+**Total: about $150**, against $184 at Apple. Luggage scale already owned.
+
+- Before checkout, confirm each listing says it ships from and is sold by Amazon.com. Counterfeit Apple chargers are common from third-party sellers.
+- Do not buy https://www.amazon.com/dp/B08L5NP6NG. It is the older MagSafe puck and appears right beside the current one in search.
+- The 2 m MagSafe Charger is https://www.amazon.com/dp/B0FQFTXT7K at $39.99.
