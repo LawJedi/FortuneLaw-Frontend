@@ -6,3 +6,5 @@ AI-generated pictures made with Higgsfield, before any measurements. They show t
 - `mockup_b.jpg`: second variant of the same prompt.
 
 Known errors in both: the watch is not lying on its side against its puck, the phone post is far too thin for the strength target, and the base is larger than the 200 x 100 mm limit.
+
+- `mockup_c_watch_on_side.jpg`: mockup A revised so the watch lies on its side on a forward-facing puck, crown up, with the band looped around the pedestal. Remaining errors: the watch screen is drawn too tall and the clock digits are stacked rather than reading across; the phone post and base size are still wrong as above.
