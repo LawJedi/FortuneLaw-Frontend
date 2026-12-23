@@ -23,3 +23,11 @@
 - **Compact footprint versus "does not tip".** The phone's centre must sit roughly half a phone-length above the base to spin through 360 degrees. A tall mount on a small base tips more easily, so the compact size will be paid for in dense metal. The pull-force readings (T1, T2) set how much.
 - **Layout (preliminary).** Phone at the headboard end, watch at the foot end, AirPods low in front. Reaching across with your right hand, you then never reach over the watch to get the phone, and the phone's StandBy clock is the nearest thing to your eyes. I will show both mirror settings from the in-bed view at Gate 1 before this is fixed.
 - **Measuring order.** With no chargers on hand, fill in the device rows now (P1 to P4, P6, W1 to W3, Q1, Q2). The charger rows, P5, and the pull tests wait until the chargers arrive.
+
+## Gate 1 concept slate (agreed 2026-12-23)
+
+1. **Billet, mostly metal.** Base milled from one solid block. Satisfies the brief's "mostly metal" concept.
+2. **Walnut and darkened brass.** Satisfies the brief's "walnut and brass" concept, in the gunmetal tone you asked about.
+3. **Stacked plates (your request).** Base built from flat plates cut by a service such as SendCutSend and bolted together, with cable channels formed by the cutouts. The low-cost option.
+
+All three use the same cartridges, so the choice is about the body only.
