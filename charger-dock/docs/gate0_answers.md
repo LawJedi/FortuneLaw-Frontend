@@ -5,7 +5,7 @@
 | 1 | Phone | iPhone 18 Pro Max |
 | 2 | Case | Mous Limitless, Dark Sand, for iPhone 18 Pro Max / 17 Pro Max. Qi2 certified, MagSafe compatible |
 | 3 | Watch | Apple Watch Ultra 3, 49 mm titanium |
-| 4 | Band | Milanese / metal loop, stays closed |
+| 4 | Band | Alpine Loop style: woven fabric with a metal G-hook (corrected from photo, 2026-12-23). Left fastened as a closed loop |
 | 5 | AirPods | AirPods Pro 3 |
 | 6 | Location | Nightstand on your left as you lie in bed |
 | 7 | Reach | Right hand for both phone and watch |
@@ -18,7 +18,7 @@
 ## What these answers change
 
 - **Phone body size is confirmed.** Apple's spec pages (read 2026-12-23) give the iPhone 18 Pro Max and 17 Pro Max the same body: 163.4 x 78.0 x 8.75 mm. The 18 is heavier: 249 g against 233 g. Apple does not publish the camera plateau size or the MagSafe ring position, and the case changes everything the dock touches, so the in-case rows (P1 to P6) stay on the measuring sheet.
-- **Metal band near a charger.** A closed metal loop has to pass around the watch mount, and it will rub the dock. The watch position needs a soft landing (leather or cork) wherever the band touches. If the band has a magnetic clasp, note that on the sheet.
+- **Fabric band with a metal G-hook.** No metal mesh and no magnetic clasp, so nothing in the band interferes with the charger. The closed loop still has to pass around the watch mount, and the hook is the one hard part that can touch the dock, so the spot where the band rests still gets a leather or cork landing.
 - **Gunmetal.** Three honest ways to get it, to be compared in Gate 1: dark-anodized aluminum (light, needs hidden ballast), chemically darkened brass or bronze (heavy, ages), or a dark coating on non-magnetic stainless (heaviest per size, costliest to machine).
 - **Compact footprint versus "does not tip".** The phone's centre must sit roughly half a phone-length above the base to spin through 360 degrees. A tall mount on a small base tips more easily, so the compact size will be paid for in dense metal. The pull-force readings (T1, T2) set how much.
 - **Layout (preliminary).** Phone at the headboard end, watch at the foot end, AirPods low in front. Reaching across with your right hand, you then never reach over the watch to get the phone, and the phone's StandBy clock is the nearest thing to your eyes. I will show both mirror settings from the in-bed view at Gate 1 before this is fixed.
