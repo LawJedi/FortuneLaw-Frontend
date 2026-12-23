@@ -17,7 +17,7 @@
 
 ## What these answers change
 
-- **Phone dimensions are all MEASURE.** I have no trustworthy numbers for the iPhone 18 Pro Max. The Mous listing covers both the 17 and 18 Pro Max, which hints the bodies are close, but that is a hint and not a dimension.
+- **Phone body size is confirmed.** Apple's spec pages (read 2026-12-23) give the iPhone 18 Pro Max and 17 Pro Max the same body: 163.4 x 78.0 x 8.75 mm. The 18 is heavier: 249 g against 233 g. Apple does not publish the camera plateau size or the MagSafe ring position, and the case changes everything the dock touches, so the in-case rows (P1 to P6) stay on the measuring sheet.
 - **Metal band near a charger.** A closed metal loop has to pass around the watch mount, and it will rub the dock. The watch position needs a soft landing (leather or cork) wherever the band touches. If the band has a magnetic clasp, note that on the sheet.
 - **Gunmetal.** Three honest ways to get it, to be compared in Gate 1: dark-anodized aluminum (light, needs hidden ballast), chemically darkened brass or bronze (heavy, ages), or a dark coating on non-magnetic stainless (heaviest per size, costliest to machine).
 - **Compact footprint versus "does not tip".** The phone's centre must sit roughly half a phone-length above the base to spin through 360 degrees. A tall mount on a small base tips more easily, so the compact size will be paid for in dense metal. The pull-force readings (T1, T2) set how much.

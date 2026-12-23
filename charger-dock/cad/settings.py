@@ -50,6 +50,14 @@ WATCH_PLUG_T        = MEASURE
 WATCH_PLUG_LEN      = MEASURE
 
 # ---- Devices ----------------------------------------------------------------
+# Bare iPhone 18 Pro Max, from Apple's tech specs page (read 2026-12-23).
+# Apple's compare page lists the 17 Pro Max at the same H / W / D, but 233 g.
+# Apple publishes NO camera-plateau or MagSafe-ring position, so the in-case
+# rows below stay MEASURE.  Bare numbers are for sketches and sanity checks.
+PHONE_BARE_W      = 78.0    # Apple spec
+PHONE_BARE_H      = 163.4   # Apple spec
+PHONE_BARE_T      = 8.75    # Apple spec (body, not the camera plateau)
+PHONE_BARE_MASS_G = 249     # Apple spec (17 Pro Max: 233)
 PHONE_W_IN_CASE      = MEASURE  # sheet P1
 PHONE_H_IN_CASE      = MEASURE  # sheet P2
 PHONE_T_IN_CASE      = MEASURE  # sheet P3
