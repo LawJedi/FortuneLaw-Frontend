@@ -37,3 +37,17 @@ Tested in a throwaway browser session: 10 lines, 13 items, $5,911.61 before tax 
 - This is a pre-order. Makera says shipping starts January 2027 from the factory, then 45 to 70 days by sea.
 - Makera advertises 15% off add-ons bought with an A1S. The test cart showed no discount on the cutters, so check what applies at checkout.
 - Not from Makera, still needed: an air compressor and lubricant for the mist kit.
+
+## Second option: smaller bundle plus the add-ons you would use
+
+Swaps the Ultimate bundle for the A1S ATC 4th Axis MQL Bundle ($4,469.00), and adds the Cyclone Dust Collector ($599.00) and Low-Profile Vise ($99.00) separately. Same collet, collars and cutters as above. Leaves out the laser module and PCB kit.
+
+**Without the 3D probe** (12 lines, 15 items, $5,304.91 in the test cart after Makera's automatic 15% add-on discount):
+
+https://www.makera.com/cart/51161390842081:1,46644524613857:1,51479110549729:1,43448718885089:1,43448714395873:1,43448714363105:1,47363935994081:2,49023521292513:1,43974664683745:2,47363860267233:1,43974827049185:2,47307906318561:1?storefront=true
+
+**With the 3D Wireless Probe** ($199.00 list; 13 lines, 16 items, $5,474.06 in the test cart):
+
+https://www.makera.com/cart/51161390842081:1,46644524613857:1,51479110549729:1,51479110222049:1,43448718885089:1,43448714395873:1,43448714363105:1,47363935994081:2,49023521292513:1,43974664683745:2,47363860267233:1,43974827049185:2,47307906318561:1?storefront=true
+
+Against the Ultimate cart at $5,911.61, these save $606.70 and $437.55.
