@@ -23,16 +23,22 @@ SLOT_CLEAR = 1.25   # cord slot is this much wider than the collar
 
 # ---- Mount geometry ---------------------------------------------------------
 PLATE_T   = 3.0     # back plate thickness (flat face takes the adhesive)
-WALL_T    = 3.2     # cup side walls (same as the ears so the plate edge is flush)
+WALL_T    = 4.0     # cup side walls (same as the ears so the plate edge is flush)
 FLOOR_T   = 3.0     # shelf under the strip's cord end
-CUP_H     = 8.0     # cup side wall height (kept low so plugs clear it)
+CUP_H     = 12.0    # cup side wall height (raised after fit check 1; 3.2 mm below the lowest side outlet)
 RETURN_IN = 1.5     # how far the cup's front returns wrap over the front face
 RETURN_T  = 1.6
 LIP_H     = 2.0     # low front lip along the shelf, either side of the cord slot
-EAR_T     = 3.2     # snap ear thickness (flexes sideways)
-EAR_Y0    = 126.0   # ears run from here ...
+EAR_T     = 4.0     # snap ear thickness (flexes sideways; stiffer after fit check 1)
+EAR_Y0    = 124.0   # ears run from here ...
 EAR_Y1    = 144.0   # ... to here, above the side outlets
-BARB_IN   = 2.0     # how far each ear's barb catches the front face
-BARB_LEN  = 3.0     # lead-in ramp length
+# Catches follow the bevel on the strip's front edges (fit check 1 showed flat
+# hooks sit in front of the bevel and leave a gap).
+BEVEL_DEPTH = 3.0   # D  bevel runs this far back from the front face ...
+BEVEL_IN    = 5.0   # D  ... and this far in from the side face
+CATCH_IN    = 4.0   # how far in along the bevel each catch reaches
+EAR_PRELOAD = 0.3   # ears' catches sit this much 'into' the bevel, so they press the strip back
+CUP_GAP     = 0.3   # the rigid cup catches keep this gap off the bevel
+LEAD_IN     = 6.0   # ramp on the ear tips that spreads them as the strip is pushed in
 SCREW_D   = 4.5     # optional backup screw holes (hidden behind the strip)
 SCREW_Y   = (40.0, 100.0)

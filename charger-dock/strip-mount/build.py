@@ -7,29 +7,38 @@ import settings as s
 inner_w = s.STRIP_W + 2 * s.CLEAR_W
 W = inner_w + 2 * s.WALL_T
 z_back = s.PLATE_T + s.FOOT_H                    # strip's back face
-z_front = z_back + s.STRIP_D + s.CLEAR_D         # just in front of strip's front face
+z_face = z_back + s.STRIP_D                      # strip's front face
+z_front = z_face + s.CLEAR_D                     # just in front of it
 z_cup = z_front + s.RETURN_T
 
 def box(x0, x1, y0, y1, z0, z1):
     return Pos((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2) * Box(x1 - x0, y1 - y0, z1 - z0)
+
+def bevel_z(x_abs, shift=0.0):
+    """Depth of the strip's bevelled surface at a distance x_abs from the centre line."""
+    return z_face - s.BEVEL_DEPTH * (x_abs - (s.STRIP_W / 2 - s.BEVEL_IN)) / s.BEVEL_IN + shift
+
+def prism_xz(points, y0, y1):
+    """Extrude an X-Z outline along Y between y0 and y1."""
+    p = extrude(Plane.XZ * Polygon(*points, align=None), y1 - y0)
+    return Pos(0, y0 - p.bounding_box().min.Y, 0) * p
 
 def build():
     plate = box(-W / 2, W / 2, -s.FLOOR_T, s.STRIP_LEN, 0, s.PLATE_T)
     plate = fillet(plate.edges().filter_by(Axis.Z).group_by(Axis.Y)[-1], 4)
     floor = box(-W / 2, W / 2, -s.FLOOR_T, 0, s.PLATE_T, z_cup)
     part = plate + floor
+    xi, xr = inner_w / 2, s.STRIP_W / 2 - s.CATCH_IN
+    ear_tip = bevel_z(xr, -s.EAR_PRELOAD) + s.LEAD_IN
     for sx in (-1, 1):
-        xa, xb = sorted((sx * inner_w / 2, sx * W / 2))
+        xa, xb = sorted((sx * xi, sx * W / 2))
         part += box(xa, xb, 0, s.CUP_H, s.PLATE_T, z_cup)                        # cup side wall
-        xr = sorted((sx * (inner_w / 2 - s.RETURN_IN), sx * W / 2))
-        part += box(xr[0], xr[1], 0, s.CUP_H, z_front, z_cup)                    # front return
-        xe = sorted((sx * inner_w / 2, sx * (inner_w / 2 + s.EAR_T)))
-        part += box(xe[0], xe[1], s.EAR_Y0, s.EAR_Y1, s.PLATE_T, z_front + s.BARB_LEN)   # snap ear
-        xi = sx * inner_w / 2
-        tri = Polygon((xi, z_front), (xi - sx * s.BARB_IN, z_front), (xi, z_front + s.BARB_LEN), align=None)
-        barb = extrude(Plane.XZ * tri, s.EAR_Y1 - s.EAR_Y0)
-        barb = Pos(0, s.EAR_Y0 - barb.bounding_box().min.Y, 0) * barb         # place it by its real position
-        part += barb
+        part += prism_xz([(sx * xi, bevel_z(xi, s.CUP_GAP)), (sx * xr, bevel_z(xr, s.CUP_GAP)),
+                          (sx * xr, z_cup), (sx * xi, z_cup)], 0, s.CUP_H)          # cup catch, follows the bevel
+        xe = sorted((sx * xi, sx * (xi + s.EAR_T)))
+        part += box(xe[0], xe[1], s.EAR_Y0, s.EAR_Y1, s.PLATE_T, ear_tip)        # snap ear
+        part += prism_xz([(sx * xi, bevel_z(xi, -s.EAR_PRELOAD)), (sx * xr, bevel_z(xr, -s.EAR_PRELOAD)),
+                          (sx * xi, ear_tip)], s.EAR_Y0, s.EAR_Y1)                  # ear catch + lead-in ramp
     part += box(-W / 2, W / 2, 0, s.LIP_H, z_front, z_cup)                       # low front lip
     # cord slot: round at the collar, open to the front
     sw = s.COLLAR_DIA + s.SLOT_CLEAR
@@ -43,12 +52,15 @@ def build():
     return part
 
 def strip_dummy(tilt_deg=0.0, lift=0.0):
-    b = box(-s.STRIP_W / 2, s.STRIP_W / 2, 0, s.STRIP_LEN, z_back, z_back + s.STRIP_D)
+    h, f = s.STRIP_W / 2, s.STRIP_W / 2 - s.BEVEL_IN
+    b = prism_xz([(-h, z_back), (h, z_back), (h, z_face - s.BEVEL_DEPTH), (f, z_face),
+                  (-f, z_face), (-h, z_face - s.BEVEL_DEPTH)], 0, s.STRIP_LEN)   # bevelled front edges
     collar = Pos(0, -7.5, z_back + s.COLLAR_FROM_BACK) * Rot(90, 0, 0) * Cylinder(s.COLLAR_DIA / 2, 15)
     d = b + collar
     if tilt_deg or lift:
-        d = Pos(0, lift, 0) * (Rot(0, 0, 0) * d)
-        d = d.rotate(Axis((0, lift, z_back), (1, 0, 0)), tilt_deg)    # top leans away from the plate
+        d = Pos(0, lift, 0) * d
+        if tilt_deg:
+            d = d.rotate(Axis((0, lift, z_back), (1, 0, 0)), tilt_deg)    # top leans away from the plate
     return d
 
 if __name__ == "__main__":
@@ -59,8 +71,11 @@ if __name__ == "__main__":
     print(f"valid={part.is_valid}  solids={len(solids)}  volume={part.volume/1000:.1f} cm3  PETG mass={part.volume/1000*1.27:.0f} g")
     print(f"size  X {bb.size.X:.1f}  Y {bb.size.Y:.1f}  Z {bb.size.Z:.1f} mm")
     seated = strip_dummy()
-    clash = (part & seated)
-    print(f"interference with seated strip: {clash.volume if clash else 0:.3f} mm3")
+    rigid = part & box(-60, 60, -10, 60, -1, 90)
+    clash = rigid & seated
+    print(f"cup vs seated strip: interference {clash.volume if clash else 0:.3f} mm3 (must be 0)")
+    pre = (part & box(-60, 60, 100, 200, -1, 90)) & seated
+    print(f"ears vs seated strip: overlap {pre.volume if pre else 0:.1f} mm3 (intended: this is the preload squeeze)")
     # keep-clear checks
     print(f"cup wall top {s.CUP_H} vs lowest side outlet {s.SIDE_OUTLET_FROM_BOTTOM}: margin {s.SIDE_OUTLET_FROM_BOTTOM - s.CUP_H:.2f}")
     print(f"front lip top {s.LIP_H} vs switch {s.SWITCH_FROM_BOTTOM}: margin {s.SWITCH_FROM_BOTTOM - s.LIP_H:.2f}")

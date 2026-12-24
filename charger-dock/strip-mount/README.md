@@ -2,14 +2,24 @@
 
 Holds the Utilitech UTPBUC032 strip on the nightstand's back panel with the cord pointing down. Separate from the dock; it lives here because it is part of the same bedside setup.
 
-**How it holds:** a shelf and shallow cup catch the cord end, and two snap ears catch the top. The strip rests on its own rubber feet against the plate. Nothing covers an outlet, the switch, the lights, or the USB ports.
+**How it holds:** a shelf and cup catch the cord end, and two snap ears catch the top. All four catches follow the bevel on the strip's front edges. The ears press the strip back onto its own rubber feet. Nothing covers an outlet, the switch, the lights, or the USB ports.
+
+## Revision 2 (after fit check 1, 2026-12-24)
+
+Fit check 1 showed the cup fit well but the flat hooks sat in front of the strip's bevelled edges and left a gap. Changes:
+
+- Catches reshaped to follow the bevel (3 mm deep, 5 mm in), reaching 4 mm along it.
+- Ears thickened from 3.2 to 4.0 mm and set 0.3 mm into the bevel so they squeeze the strip.
+- Cup walls raised from 8 to 12 mm. That leaves 3.2 mm below the lowest side-outlet slots, so a bulky plug in those two outlets may touch the wall.
+- Fitting sequence changed: the strip now snaps into the ears first and slides down into the cup.
 
 ## Files
 
 | File | Use |
 |---|---|
-| `out/fitcheck_cup.stl`, `out/fitcheck_ears.stl` | Print these first (18 g and 14 g) |
-| `out/strip_mount.stl` | The full mount, 53 g of PETG |
+| `out/fitcheck_cup.stl`, `out/fitcheck_ears.stl` | Separate fit-check pieces (22 g and 19 g) |
+| `out/fitcheck_plate.3mf` | Both fit-check pieces on one plate, lying flat |
+| `out/strip_mount.stl` | The full mount, 62 g of PETG |
 | `out/strip_mount.step` | Same part for any CAD program |
 | `out/drawings.png` | Front, side and angle views; the strip is the blue outline |
 | `settings.py` | Every dimension, with your measurements labelled A to P |
@@ -26,21 +36,28 @@ Holds the Utilitech UTPBUC032 strip on the nightstand's back panel with the cord
 | Check | Result |
 |---|---|
 | One valid solid | Pass |
-| Strip seated: collisions | 0 mm3 |
-| Strip leaned 1 and 2 degrees and lowered in: collisions with the cup | 0 mm3 |
-| Same check with the cup made 1 mm too shallow | Caught (87 mm3), so the check can fail |
-| Cup wall below lowest side outlet | 7.2 mm margin |
+| Strip seated: collisions with cup, shelf, cord slot | 0 mm3 |
+| Strip raised 12.5 mm, then slid down to seated: collisions | 0 mm3 at every step |
+| Same check with the cup made 1 mm too shallow | Caught (56 mm3), so the check can fail |
+| Cup wall below lowest side outlet | 3.2 mm margin |
 | Front lip below switch | 4.3 mm margin |
-| Ears above highest side outlet | 15.8 mm margin |
-| Snap ear, hand calculation | 4.5 N to open each ear, 0.37% strain; PETG tolerates about 2% |
+| Ears above highest side outlet | 13.8 mm margin |
 
-The snap figures are calculated, not tested. The fit-check prints are the real test.
+Snap ears, by hand calculation with friction ignored (not tested):
+
+- Resting squeeze on the strip: about 9 N.
+- A 30 N forward pull moves the strip's top about 1 mm.
+- To release, each ear spreads 4 mm, which takes about 22 N and strains the PETG about 1.0% (safe to about 2%).
+- Pushing the strip in takes about 30 N.
 
 ## Fitting
 
-1. Lean the strip back slightly, pass the cord into the slot from the front, and lower the cord end into the cup.
-2. Push the top back until both ears click over the front face.
-3. To remove, spread one ear with a thumb and tip the top forward.
+Needs 12.5 mm of free space above the strip.
+
+1. Hold the strip flat to the plate and about 13 mm higher than its final position, with the cord in the slot.
+2. Push it straight back until both ears click over the bevelled edges.
+3. Slide it down into the cup.
+4. To remove, slide it up 13 mm, spread one ear with a thumb, and tip that side forward.
 
 ## Sticking it on
 
