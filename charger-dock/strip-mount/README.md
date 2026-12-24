@@ -24,7 +24,7 @@ Built around the Apple 20W adapter, one in the lowest outlet on each side.
 - Front lip is flat and 4 mm tall. The strip's bottom front edge is rounded (2.8 mm radius), not bevelled, so the lip bears on the flat face above the round.
 - Two adapters cannot share one side: the outlets are 40 mm apart and the adapter is 42.5 mm long.
 
-Still assumed: the 3 x 5 mm bevel on the long front edges, the adapter's corner radius, and one outlet's slot-pair span (15.0 mm). None changes a clearance by more than about half a millimetre.
+**Fit check passed (owner, 2026-12-24):** the revision 3 cup and ear pieces "fit like a glove". That confirms the 3 x 5 mm bevel on the long front edges, the widths, the depth, and the cord slot. Not yet tested: the full-length mount, adhesion to the nightstand, and an adapter plugged in beside it.
 
 ## Files
 
@@ -32,7 +32,8 @@ Still assumed: the 3 x 5 mm bevel on the long front edges, the adapter's corner 
 |---|---|
 | `out/fitcheck_cup.stl`, `out/fitcheck_ears.stl` | Separate fit-check pieces |
 | `out/fitcheck_plate.3mf` | Both fit-check pieces on one plate, lying flat |
-| `out/strip_mount.stl` | The full mount, 71 g of PETG |
+| `out/strip_mount.3mf` | The full mount lying flat, ready for Bambu Studio, 71 g of PETG |
+| `out/strip_mount.stl` | Same part as STL |
 | `out/strip_mount.step` | Same part for any CAD program |
 | `out/drawings.png` | Front, side and angle views; the strip is the blue outline |
 | `settings.py` | Every dimension, with your measurements labelled A to P |

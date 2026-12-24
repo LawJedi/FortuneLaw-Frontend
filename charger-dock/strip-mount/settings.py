@@ -35,7 +35,7 @@ EAR_Y0    = 126.0   # ears run from here (clears an adapter in the top side outl
 EAR_Y1    = 144.0   # ... to here, above the side outlets
 # Catches follow the bevel on the strip's front edges (fit check 1 showed flat
 # hooks sit in front of the bevel and leave a gap).
-BEVEL_DEPTH = 3.0   # D  bevel runs this far back from the front face ...
+BEVEL_DEPTH = 3.0   # D  bevel runs this far back from the front face ... (confirmed by fit check, rev 3)
 BEVEL_IN    = 5.0   # D  ... and this far in from the side face
 CATCH_IN    = 4.0   # how far in along the bevel each catch reaches
 EAR_PRELOAD = 0.3   # ears' catches sit this much 'into' the bevel, so they press the strip back
