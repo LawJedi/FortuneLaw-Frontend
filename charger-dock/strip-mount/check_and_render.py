@@ -5,7 +5,7 @@ from build123d import *
 import settings as s, build as B
 
 part = B.build()
-cup_only = part & B.box(-60, 60, -10, 60, -1, 90)          # ears flex, so they are checked by hand below
+cup_only = part & B.box(-60, 60, -40, 60, -1, 90)          # ears flex, so they are checked by hand below
 
 print("INSERTION: strip pushed straight back into the ears while raised above the cup, then slid down")
 start = s.CUP_H + 0.5
@@ -16,13 +16,24 @@ for lift in (start, 9.0, 6.0, 3.0, 0.0):
     worst = max(worst, v)
     print(f"  raised {lift:>4.1f} mm: interference with the cup, shelf and cord slot {v:.3f} mm3")
 print(f"  headroom needed above the strip: {start:.1f} mm")
-print("PROOF THE CHECK CAN FAIL: same test with the cup 1 mm too shallow")
-old = s.CLEAR_D; s.CLEAR_D = -1.0
-import importlib; importlib.reload(B)
-bad = B.build() & B.box(-60, 60, -10, 60, -1, 90)
-s.CLEAR_D = old; importlib.reload(B)
-c = bad & B.strip_dummy()
-print(f"  interference {c.volume if c else 0:.1f} mm3  ->  {'CAUGHT' if c and c.volume > 1 else 'NOT CAUGHT'}")
+print("PROOF THE CHECKS CAN FAIL:")
+import importlib
+def with_setting(name, value, fn):
+    old = getattr(s, name); setattr(s, name, value); importlib.reload(B)
+    try:
+        return fn()
+    finally:
+        setattr(s, name, old); importlib.reload(B)
+def cup_clash():
+    c = (B.build() & B.box(-60, 60, -40, 60, -1, 90)) & B.strip_dummy()
+    return c.volume if c else 0.0
+def adapter_clash():
+    c = B.build() & B.adapters()
+    return c.volume if c else 0.0
+v = with_setting("CUP_GAP", -1.0, cup_clash)
+print(f"  cup catches set 1 mm into the bevel: interference {v:.1f} mm3  ->  {'CAUGHT' if v > 1 else 'NOT CAUGHT'}")
+v = with_setting("ADAPTER_CLEAR", -1.5, adapter_clash)
+print(f"  wall cut-out made 1.5 mm too small for the adapter: interference {v:.1f} mm3  ->  {'CAUGHT' if v > 1 else 'NOT CAUGHT'}")
 
 # snap ears: cantilevers pushed sideways by the bevel (hand calculation)
 E_petg = 2000.0                      # MPa, typical printed PETG (assumption)
@@ -43,7 +54,7 @@ print(f"  to push in: about {2 * k * s.CATCH_IN * s.CATCH_IN / s.LEAD_IN:.0f} N 
 # drawings
 out = os.path.join(os.path.dirname(__file__), "out")
 strip = B.strip_dummy()
-views = {"front": ((0, 0, 400), (0, 1, 0)), "side": ((400, 0, 0), (0, 1, 0)), "angle": ((260, 180, 330), (0, 1, 0))}
+views = {"front": ((0, 0, 400), (0, 1, 0)), "side": ((400, 0, 0), (0, 1, 0)), "angle": ((300, 60, 330), (0, 1, 0))}
 for name, (origin, up) in views.items():
     exp = ExportSVG(scale=2.2)
     exp.add_layer("mount", line_color=(20, 20, 20), line_weight=0.5)
@@ -53,5 +64,8 @@ for name, (origin, up) in views.items():
     exp.add_shape(vis, layer="mount"); exp.add_shape(hid, layer="mhid")
     v2, _ = strip.project_to_viewport(origin, up, look_at=(0, 74, 25))
     exp.add_shape(v2, layer="strip")
+    exp.add_layer("adapter", line_color=(210, 110, 20), line_weight=0.3)
+    v3, _ = B.adapters().project_to_viewport(origin, up, look_at=(0, 74, 25))
+    exp.add_shape(v3, layer="adapter")
     exp.write(os.path.join(out, f"view_{name}.svg"))
 print("drawings written")

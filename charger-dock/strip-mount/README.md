@@ -13,6 +13,16 @@ Fit check 1 showed the cup fit well but the flat hooks sat in front of the strip
 - Cup walls raised from 8 to 12 mm. That leaves 3.2 mm below the lowest side-outlet slots, so a bulky plug in those two outlets may touch the wall.
 - Fitting sequence changed: the strip now snaps into the ears first and slides down into the cup.
 
+## Revision 3 (in progress, PROVISIONAL, do not print yet)
+
+The owner wants the cup's side walls shaped around the Apple 20W adapter that will sit in the lowest outlet on each side.
+
+- The adapter's body is 42.5 mm along the strip and its prongs span 14.2 mm, so it reaches to about 1.3 mm above the shelf. The wall under it has to go; what remains is a post at the back and a post at the front, each following the adapter's rounded corners with 1 mm clearance.
+- To make up for the lost wall: shelf thickened to 4 mm, plate extended 18 mm below it with two ribs, and the front lip now follows the bevel.
+- Ears start at 126 mm so an adapter also fits the top side outlets.
+
+Four values are still assumed, listed as `PROVISIONAL` in `settings.py`. `out/drawings_rev3_preview.png` shows the shape with those assumptions (adapters in orange). `out/strip_mount.stl` and `.step` currently hold this provisional shape. `out/fitcheck_plate.3mf` is still revision 2.
+
 ## Files
 
 | File | Use |
