@@ -1,5 +1,5 @@
 """Builds the strip mount, checks it, and writes STEP / STL files to out/."""
-import sys, os
+import sys, os, math
 sys.path.insert(0, os.path.dirname(__file__))
 from build123d import *
 import settings as s
@@ -28,16 +28,15 @@ def prism_yz(points, x0, x1):
     p = extrude(Plane.YZ * Polygon(*points, align=None), x1 - x0)
     return Pos(x0 - p.bounding_box().min.X, 0, 0) * p
 
-def adapter_window():
-    """(y0, y1, z0, z1, r): the lowest side outlet's adapter outline plus clearance."""
-    yc = s.SIDE_OUTLET_FROM_BOTTOM + s.SLOT_SPAN_ALONG / 2
-    zc = z_back + s.SLOT_CENTRE_FROM_BACK
-    c = s.ADAPTER_CLEAR
-    return (yc - s.ADAPTER_ALONG / 2 - c, yc + s.ADAPTER_ALONG / 2 + c,
-            zc - s.ADAPTER_ACROSS / 2 - c, zc + s.ADAPTER_ACROSS / 2 + c, s.ADAPTER_CORNER_R + c)
+def outlet_centres():
+    """(y of lower outlet, y of upper outlet, z of the slots' centre) on a side face."""
+    top_edge = s.STRIP_LEN - s.SIDE_OUTLET_FROM_TOP
+    low_edge = top_edge - s.SIDE_SLOTS_OUTER
+    return (low_edge + s.SLOT_PAIR_SPAN / 2, top_edge - s.SLOT_PAIR_SPAN / 2,
+            z_back + (s.SLOT_NEAR_BACK + s.SLOT_FAR_BACK) / 2)
 
 def build():
-    plate = box(-W / 2, W / 2, -s.FLOOR_T - s.GUSSET_DROP, s.STRIP_LEN, 0, s.PLATE_T)
+    plate = box(-W / 2, W / 2, -s.FLOOR_T, s.STRIP_LEN, 0, s.PLATE_T)
     plate = fillet(plate.edges().filter_by(Axis.Z).group_by(Axis.Y)[-1], 4)
     floor = box(-W / 2, W / 2, -s.FLOOR_T, 0, s.PLATE_T, z_cup)
     part = plate + floor
@@ -47,28 +46,12 @@ def build():
         xa, xb = sorted((sx * xi, sx * W / 2))
         part += box(xa, xb, 0, s.CUP_H, s.PLATE_T, z_cup)                        # cup side wall
         part += prism_xz([(sx * xi, bevel_z(xi, s.CUP_GAP)), (sx * xr, bevel_z(xr, s.CUP_GAP)),
-                          (sx * xr, z_cup), (sx * xi, z_cup)], 0, s.CUP_H)          # cup catch, follows the bevel
+                          (sx * xr, z_cup), (sx * xi, z_cup)], 0, s.CATCH_H)        # cup catch, follows the bevel
         xe = sorted((sx * xi, sx * (xi + s.EAR_T)))
         part += box(xe[0], xe[1], s.EAR_Y0, s.EAR_Y1, s.PLATE_T, ear_tip)        # snap ear
         part += prism_xz([(sx * xi, bevel_z(xi, -s.EAR_PRELOAD)), (sx * xr, bevel_z(xr, -s.EAR_PRELOAD)),
                           (sx * xi, ear_tip)], s.EAR_Y0, s.EAR_Y1)                  # ear catch + lead-in ramp
-    if s.BOTTOM_EDGE_BEVELLED:                                                   # front lip follows the bottom bevel
-        zb = lambda y: z_face - s.BEVEL_DEPTH * (1 - y / s.BEVEL_IN) + s.CUP_GAP
-        part += prism_yz([(0, zb(0)), (s.CATCH_IN, zb(s.CATCH_IN)), (s.CATCH_IN, z_cup), (0, z_cup)], -W / 2, W / 2)
-    else:
-        part += box(-W / 2, W / 2, 0, s.LIP_H, z_front, z_cup)                   # plain low front lip
-    for sx in (-1, 1):                                                           # ribs bracing the shelf from below
-        x0, x1 = sorted((sx * W / 2, sx * (W / 2 - s.GUSSET_T)))
-        part += prism_yz([(-s.FLOOR_T, s.PLATE_T), (-s.FLOOR_T, z_cup - 6), (-s.FLOOR_T - s.GUSSET_DROP, s.PLATE_T)], x0, x1)
-    # cut the cup's side walls to clear the adapter in the lowest side outlets
-    y0, y1, z0, z1, r = adapter_window()
-    if y0 < 0.8:
-        y0 = 0.0                                                                 # no paper-thin sliver of wall
-    win = extrude(Plane.YZ * Pos((y0 + y1) / 2, (z0 + z1) / 2) * RectangleRounded(y1 - y0, z1 - z0, r), 100, both=True)
-    win += box(-100, 100, y0, y0 + r, z0, z1) if y0 == 0.0 else Part()           # square the bottom corners at the shelf
-    for sx in (-1, 1):
-        xa, xb = sorted((sx * xi, sx * (W / 2 + 1)))
-        part -= win & box(xa, xb, -1, 200, -50, 200)
+    part += box(-W / 2, W / 2, 0, s.LIP_H, z_front, z_cup)                       # flat front lip
     # cord slot: round at the collar, open to the front
     sw = s.COLLAR_DIA + s.SLOT_CLEAR
     zc = z_back + s.COLLAR_FROM_BACK
@@ -84,8 +67,11 @@ def strip_dummy(tilt_deg=0.0, lift=0.0):
     h, f = s.STRIP_W / 2, s.STRIP_W / 2 - s.BEVEL_IN
     b = prism_xz([(-h, z_back), (h, z_back), (h, z_face - s.BEVEL_DEPTH), (f, z_face),
                   (-f, z_face), (-h, z_face - s.BEVEL_DEPTH)], 0, s.STRIP_LEN)   # bevelled front edges
-    if s.BOTTOM_EDGE_BEVELLED:
-        b -= prism_yz([(0, z_face - s.BEVEL_DEPTH), (0, z_face + 1), (s.BEVEL_IN, z_face + 1), (s.BEVEL_IN, z_face)], -h - 1, h + 1)
+    r = s.BOTTOM_ROUND_R                                                         # rounded bottom front and back edges
+    for zc, sign in ((z_face - r, 1), (z_back + r, -1)):
+        # the sliver between the square corner and the quarter-round, as a Y-Z outline
+        arc = [(r - r * math.cos(math.radians(a)), zc + sign * r * math.sin(math.radians(a))) for a in range(0, 91, 10)]
+        b -= prism_yz([(-0.5, zc + sign * (r + 0.5)), (-0.5, zc), (0, zc)] + arc + [(r, zc + sign * (r + 0.5))], -h - 1, h + 1)
     collar = Pos(0, -7.5, z_back + s.COLLAR_FROM_BACK) * Rot(90, 0, 0) * Cylinder(s.COLLAR_DIA / 2, 15)
     d = b + collar
     if tilt_deg or lift:
@@ -94,13 +80,18 @@ def strip_dummy(tilt_deg=0.0, lift=0.0):
             d = d.rotate(Axis((0, lift, z_back), (1, 0, 0)), tilt_deg)    # top leans away from the plate
     return d
 
-def adapters():
-    """Two adapters seated in the lowest side outlets (bodies only), for checks and drawings."""
-    yc = s.SIDE_OUTLET_FROM_BOTTOM + s.SLOT_SPAN_ALONG / 2
-    zc = z_back + s.SLOT_CENTRE_FROM_BACK
-    body = extrude(Plane.YZ * Pos(yc, zc) * RectangleRounded(s.ADAPTER_ALONG, s.ADAPTER_ACROSS, s.ADAPTER_CORNER_R), 28)
-    body = Pos(s.STRIP_W / 2 - body.bounding_box().min.X, 0, 0) * body
-    return body + mirror(body, Plane.YZ)
+def adapters(which=("low",)):
+    """Adapter bodies seated in side outlets, both sides, for checks and drawings."""
+    y_low, y_top, zc = outlet_centres()
+    out = None
+    for name, yc in (("low", y_low), ("top", y_top)):
+        if name not in which:
+            continue
+        body = extrude(Plane.YZ * Pos(yc, zc) * RectangleRounded(s.ADAPTER_ALONG, s.ADAPTER_ACROSS, s.ADAPTER_CORNER_R), s.ADAPTER_OUT)
+        body = Pos(s.STRIP_W / 2 - body.bounding_box().min.X, 0, 0) * body
+        both = body + mirror(body, Plane.YZ)
+        out = both if out is None else out + both
+    return out
 
 if __name__ == "__main__":
     part = build()
@@ -115,24 +106,23 @@ if __name__ == "__main__":
     print(f"cup vs seated strip: interference {clash.volume if clash else 0:.3f} mm3 (must be 0)")
     pre = (part & box(-60, 60, 100, 200, -1, 90)) & seated
     print(f"ears vs seated strip: overlap {pre.volume if pre else 0:.1f} mm3 (intended: this is the preload squeeze)")
-    ad = adapters()
-    hit = part & ad
-    print(f"adapters in lowest side outlets vs mount: interference {hit.volume if hit else 0:.3f} mm3 (must be 0)")
-    y0, y1, z0, z1, r = adapter_window()
-    print(f"adapter body: lowest point {y0 + s.ADAPTER_CLEAR:.2f} mm above the shelf; rear edge {z0 + s.ADAPTER_CLEAR - s.PLATE_T:.2f} mm in front of the plate; "
-          f"front edge {z_face - (z1 - s.ADAPTER_CLEAR):.2f} mm behind the strip's front face")
-    top_ad = s.STRIP_LEN - s.SIDE_OUTLET_FROM_TOP - s.SLOT_SPAN_ALONG / 2 + s.ADAPTER_ALONG / 2
-    print(f"adapter in a top side outlet would reach y={top_ad:.2f}; ears start at {s.EAR_Y0}: margin {s.EAR_Y0 - top_ad:.2f}")
-    print("PROVISIONAL values in use:", ", ".join(s.PROVISIONAL))
+    y_low, y_top, zc = outlet_centres()
+    half_a, half_c = s.ADAPTER_ALONG / 2, s.ADAPTER_ACROSS / 2
+    for name, yc in (("lowest", y_low), ("top", y_top)):
+        hit = part & adapters(("low",) if name == "lowest" else ("top",))
+        print(f"adapter in {name} side outlet: spans y {yc - half_a:.1f}..{yc + half_a:.1f}; interference with mount {hit.volume if hit else 0:.3f} mm3")
+    print(f"  gap, cup wall top ({s.CUP_H}) to lowest adapter: {y_low - half_a - s.CUP_H:.2f} mm")
+    print(f"  gap, top adapter to ears ({s.EAR_Y0}): {s.EAR_Y0 - (y_top + half_a):.2f} mm")
+    print(f"  adapter rear edge is {zc - half_c - s.PLATE_T:.2f} mm in front of the plate; front edge {z_face - (zc + half_c):.2f} mm behind the strip's front face")
+    print(f"  two adapters on one side: outlet pitch {y_top - y_low:.1f} mm vs body {s.ADAPTER_ALONG} mm -> {'fit' if y_top - y_low >= s.ADAPTER_ALONG else 'DO NOT FIT side by side'}")
     # keep-clear checks
-    lip = s.CATCH_IN if s.BOTTOM_EDGE_BEVELLED else s.LIP_H
-    print(f"front lip top {lip} vs switch {s.SWITCH_FROM_BOTTOM}: margin {s.SWITCH_FROM_BOTTOM - lip:.2f}")
+    print(f"front lip top {s.LIP_H} vs switch {s.SWITCH_FROM_BOTTOM}: margin {s.SWITCH_FROM_BOTTOM - s.LIP_H:.2f}; lip bears on {s.LIP_H - s.BOTTOM_ROUND_R:.2f} mm of flat face")
     print(f"ear bottom {s.EAR_Y0} vs highest side outlet {s.STRIP_LEN - s.SIDE_OUTLET_FROM_TOP:.2f}: margin {s.EAR_Y0 - (s.STRIP_LEN - s.SIDE_OUTLET_FROM_TOP):.2f}")
     print(f"ear top {s.EAR_Y1} is {s.STRIP_LEN - s.EAR_Y1:.1f} below the strip's top end")
     export_step(part, os.path.join(out, "strip_mount.step"))
     export_stl(part, os.path.join(out, "strip_mount.stl"))
     # fit-check coupons: the cup end and the ear end, cut from the same model
-    cup = part & box(-50, 50, -40, 22, -1, 80)
+    cup = part & box(-50, 50, -40, 34, -1, 80)
     ears = part & box(-50, 50, s.EAR_Y0 - 8, 200, -1, 80)
     export_stl(cup, os.path.join(out, "fitcheck_cup.stl"))
     export_stl(ears, os.path.join(out, "fitcheck_ears.stl"))

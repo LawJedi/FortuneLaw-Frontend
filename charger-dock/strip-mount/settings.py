@@ -12,7 +12,7 @@ FOOT_H         = 0.85     # E  rubber feet; the strip stands off the plate on th
 COLLAR_DIA     = 12.35    # J  cord collar diameter
 COLLAR_FROM_BACK = 14.0   # K  collar centre to the strip's back face (centred in width)
 SWITCH_FROM_BOTTOM      = 6.26    # L  keep clear above this on the front face
-SIDE_OUTLET_FROM_BOTTOM = 15.19   # M  lowest side-outlet slot
+# M (15.19) turned out to be the slot's distance from the back face, not from the bottom end; see SLOT_NEAR_BACK.
 USB_FROM_TOP            = 9.16    # N
 SIDE_OUTLET_FROM_TOP    = 37.80   # P  highest side-outlet slot
 
@@ -25,12 +25,11 @@ SLOT_CLEAR = 1.25   # cord slot is this much wider than the collar
 PLATE_T   = 3.0     # back plate thickness (flat face takes the adhesive)
 WALL_T    = 4.0     # cup side walls (same as the ears so the plate edge is flush)
 FLOOR_T   = 4.0     # shelf under the strip's cord end
-GUSSET_DROP = 18.0  # plate and two ribs continue this far below the shelf to brace it
-GUSSET_T  = 4.0
-CUP_H     = 12.0    # cup side wall height (raised after fit check 1; 3.2 mm below the lowest side outlet)
+CUP_H     = 25.0    # cup side wall height (the lowest side outlet's adapter starts about 41 mm up)
+CATCH_H   = 12.0    # height of the bevel-following catches inside the cup; sets the slide-in distance
 RETURN_IN = 1.5     # how far the cup's front returns wrap over the front face
 RETURN_T  = 1.6
-LIP_H     = 2.0     # low front lip along the shelf, either side of the cord slot
+LIP_H     = 4.0     # flat front lip along the shelf; it bears on the flat face above the rounded bottom edge
 EAR_T     = 4.0     # snap ear thickness (flexes sideways; stiffer after fit check 1)
 EAR_Y0    = 126.0   # ears run from here (clears an adapter in the top side outlet) ...
 EAR_Y1    = 144.0   # ... to here, above the side outlets
@@ -45,15 +44,14 @@ LEAD_IN     = 6.0   # ramp on the ear tips that spreads them as the strip is pus
 SCREW_D   = 4.5     # optional backup screw holes (hidden behind the strip)
 SCREW_Y   = (40.0, 100.0)
 
-# ---- Apple 20W adapter in the lowest side outlets (rev 3) -------------------
-# The cup's side walls are cut away to this outline plus ADAPTER_CLEAR all round.
-ADAPTER_ALONG   = 42.5    # measured: face size along the strip's length (the prong-spacing direction)
-ADAPTER_PRONGS  = 14.2    # measured: prongs, outside to outside
-ADAPTER_CORNER_R = 7.0    # estimated from the owner's photo
-ADAPTER_CLEAR   = 1.0
-# PROVISIONAL -- not measured yet.  Do not print rev 3 until these are confirmed.
-ADAPTER_ACROSS  = 42.5    # PROVISIONAL: face size across the strip's depth (assumed square)
-SLOT_SPAN_ALONG = 14.8    # PROVISIONAL: low edge of lower slot to high edge of upper slot
-SLOT_CENTRE_FROM_BACK = 24.75   # PROVISIONAL: slots' centre across the depth, from the strip's back face
-BOTTOM_EDGE_BEVELLED = True     # PROVISIONAL: bottom front edge has the same bevel as the long edges
-PROVISIONAL = ("ADAPTER_ACROSS", "SLOT_SPAN_ALONG", "SLOT_CENTRE_FROM_BACK", "BOTTOM_EDGE_BEVELLED")
+# ---- Apple 20W adapter in the side outlets (rev 3, measured 2026-12-24) -----
+ADAPTER_ALONG   = 42.5    # measured: body size along the strip's length (the prong-spacing direction)
+ADAPTER_ACROSS  = 27.8    # measured: body size across the strip's depth
+ADAPTER_OUT     = 41.0    # estimated from photo: how far it sticks out sideways (drawings only)
+ADAPTER_CORNER_R = 5.0    # estimated from photo
+ADAPTER_CLEAR   = 1.0     # wanted gap between an adapter and any part of the mount
+SIDE_SLOTS_OUTER = 55.0   # measured: lowest slot edge to highest slot edge, across both outlets on one side
+SLOT_NEAR_BACK  = 15.0    # measured: strip's back face to the near end of a side slot
+SLOT_FAR_BACK   = 23.2    # measured: strip's back face to the far end of a side slot
+SLOT_PAIR_SPAN  = 15.0    # ESTIMATE: one outlet's two slots, outer edge to outer edge (standard 12.7 mm blade spacing + slot width)
+BOTTOM_ROUND_R  = 2.825   # measured: bottom end's front and back edges are rounded; its side edges are square

@@ -5,14 +5,14 @@ from build123d import *
 import settings as s, build as B
 
 part = B.build()
-cup = part & B.box(-50, 50, -40, 22, -1, 80)
+cup = part & B.box(-50, 50, -40, 34, -1, 80)
 ears = part & B.box(-50, 50, s.EAR_Y0 - 8, 200, -1, 80)
 
 def to_plate(shape, y_offset):
     bb = shape.bounding_box()
     return Pos(-(bb.min.X + bb.max.X) / 2, y_offset - bb.min.Y, -bb.min.Z) * shape
 
-cup_p = to_plate(cup, -55)        # back plate is already on Z = 0, i.e. flat on the bed
+cup_p = to_plate(cup, -50)        # back plate is already on Z = 0, i.e. flat on the bed
 ears_p = to_plate(ears, 5)
 for name, p in (("cup", cup_p), ("ears", ears_p)):
     bb = p.bounding_box()

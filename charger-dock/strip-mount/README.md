@@ -13,23 +13,26 @@ Fit check 1 showed the cup fit well but the flat hooks sat in front of the strip
 - Cup walls raised from 8 to 12 mm. That leaves 3.2 mm below the lowest side-outlet slots, so a bulky plug in those two outlets may touch the wall.
 - Fitting sequence changed: the strip now snaps into the ears first and slides down into the cup.
 
-## Revision 3 (in progress, PROVISIONAL, do not print yet)
+## Revision 3 (2026-12-24)
 
-The owner wants the cup's side walls shaped around the Apple 20W adapter that will sit in the lowest outlet on each side.
+Built around the Apple 20W adapter, one in the lowest outlet on each side.
 
-- The adapter's body is 42.5 mm along the strip and its prongs span 14.2 mm, so it reaches to about 1.3 mm above the shelf. The wall under it has to go; what remains is a post at the back and a post at the front, each following the adapter's rounded corners with 1 mm clearance.
-- To make up for the lost wall: shelf thickened to 4 mm, plate extended 18 mm below it with two ribs, and the front lip now follows the bevel.
-- Ears start at 126 mm so an adapter also fits the top side outlets.
+- New measurements put the side outlets much higher than first recorded: the lowest side slot is 55.2 mm above the cord end, not 15.2. (The earlier 15.19 was the slot's distance from the back face.) An adapter in the lowest side outlet spans 41.5 to 84.0 mm up, well clear of the cup.
+- So the cup walls needed no cut-out and are now 25 mm tall, with 16.5 mm to spare below the adapter. The bevel-following catches inside the cup stay 12 mm tall, which keeps the slide-in distance at 12.5 mm.
+- The adapter body sits 6.05 mm in front of the back plate and does not touch it.
+- Ears start at 126 mm, 2.05 mm above an adapter in the top side outlet.
+- Front lip is flat and 4 mm tall. The strip's bottom front edge is rounded (2.8 mm radius), not bevelled, so the lip bears on the flat face above the round.
+- Two adapters cannot share one side: the outlets are 40 mm apart and the adapter is 42.5 mm long.
 
-Four values are still assumed, listed as `PROVISIONAL` in `settings.py`. `out/drawings_rev3_preview.png` shows the shape with those assumptions (adapters in orange). `out/strip_mount.stl` and `.step` currently hold this provisional shape. `out/fitcheck_plate.3mf` is still revision 2.
+Still assumed: the 3 x 5 mm bevel on the long front edges, the adapter's corner radius, and one outlet's slot-pair span (15.0 mm). None changes a clearance by more than about half a millimetre.
 
 ## Files
 
 | File | Use |
 |---|---|
-| `out/fitcheck_cup.stl`, `out/fitcheck_ears.stl` | Separate fit-check pieces (22 g and 19 g) |
+| `out/fitcheck_cup.stl`, `out/fitcheck_ears.stl` | Separate fit-check pieces |
 | `out/fitcheck_plate.3mf` | Both fit-check pieces on one plate, lying flat |
-| `out/strip_mount.stl` | The full mount, 62 g of PETG |
+| `out/strip_mount.stl` | The full mount, 71 g of PETG |
 | `out/strip_mount.step` | Same part for any CAD program |
 | `out/drawings.png` | Front, side and angle views; the strip is the blue outline |
 | `settings.py` | Every dimension, with your measurements labelled A to P |
@@ -48,17 +51,17 @@ Four values are still assumed, listed as `PROVISIONAL` in `settings.py`. `out/dr
 | One valid solid | Pass |
 | Strip seated: collisions with cup, shelf, cord slot | 0 mm3 |
 | Strip raised 12.5 mm, then slid down to seated: collisions | 0 mm3 at every step |
-| Same check with the cup made 1 mm too shallow | Caught (56 mm3), so the check can fail |
-| Cup wall below lowest side outlet | 3.2 mm margin |
-| Front lip below switch | 4.3 mm margin |
-| Ears above highest side outlet | 13.8 mm margin |
+| Adapter in the lowest side outlet vs mount | 0 mm3, 16.5 mm clear of the cup wall |
+| Adapter in the top side outlet vs mount | 0 mm3, 2.05 mm clear of the ears |
+| Front lip below switch | 2.3 mm margin |
+| Deliberately bad designs (catches 1 mm into the bevel; walls raised into the adapter; ears lowered into the adapter) | All three caught |
 
 Snap ears, by hand calculation with friction ignored (not tested):
 
-- Resting squeeze on the strip: about 9 N.
-- A 30 N forward pull moves the strip's top about 1 mm.
-- To release, each ear spreads 4 mm, which takes about 22 N and strains the PETG about 1.0% (safe to about 2%).
-- Pushing the strip in takes about 30 N.
+- Resting squeeze on the strip: about 8 N.
+- A 30 N forward pull moves the strip's top about 1.1 mm.
+- To release, each ear spreads 4 mm, which takes about 20 N and strains the PETG about 1.0% (safe to about 2%).
+- Pushing the strip in takes about 27 N.
 
 ## Fitting
 

@@ -8,7 +8,7 @@ part = B.build()
 cup_only = part & B.box(-60, 60, -40, 60, -1, 90)          # ears flex, so they are checked by hand below
 
 print("INSERTION: strip pushed straight back into the ears while raised above the cup, then slid down")
-start = s.CUP_H + 0.5
+start = max(s.CATCH_H, s.LIP_H) + 0.5
 worst = 0.0
 for lift in (start, 9.0, 6.0, 3.0, 0.0):
     c = cup_only & B.strip_dummy(lift=lift)
@@ -28,12 +28,14 @@ def cup_clash():
     c = (B.build() & B.box(-60, 60, -40, 60, -1, 90)) & B.strip_dummy()
     return c.volume if c else 0.0
 def adapter_clash():
-    c = B.build() & B.adapters()
+    c = B.build() & B.adapters(("low", "top"))
     return c.volume if c else 0.0
 v = with_setting("CUP_GAP", -1.0, cup_clash)
 print(f"  cup catches set 1 mm into the bevel: interference {v:.1f} mm3  ->  {'CAUGHT' if v > 1 else 'NOT CAUGHT'}")
-v = with_setting("ADAPTER_CLEAR", -1.5, adapter_clash)
-print(f"  wall cut-out made 1.5 mm too small for the adapter: interference {v:.1f} mm3  ->  {'CAUGHT' if v > 1 else 'NOT CAUGHT'}")
+v = with_setting("CUP_H", 45.0, adapter_clash)
+print(f"  cup walls raised to 45 mm, into the lowest adapter: interference {v:.1f} mm3  ->  {'CAUGHT' if v > 1 else 'NOT CAUGHT'}")
+v = with_setting("EAR_Y0", 120.0, adapter_clash)
+print(f"  ears lowered to 120 mm, into the top adapter: interference {v:.1f} mm3  ->  {'CAUGHT' if v > 1 else 'NOT CAUGHT'}")
 
 # snap ears: cantilevers pushed sideways by the bevel (hand calculation)
 E_petg = 2000.0                      # MPa, typical printed PETG (assumption)
@@ -65,7 +67,7 @@ for name, (origin, up) in views.items():
     v2, _ = strip.project_to_viewport(origin, up, look_at=(0, 74, 25))
     exp.add_shape(v2, layer="strip")
     exp.add_layer("adapter", line_color=(210, 110, 20), line_weight=0.3)
-    v3, _ = B.adapters().project_to_viewport(origin, up, look_at=(0, 74, 25))
+    v3, _ = B.adapters(("low",)).project_to_viewport(origin, up, look_at=(0, 74, 25))
     exp.add_shape(v3, layer="adapter")
     exp.write(os.path.join(out, f"view_{name}.svg"))
 print("drawings written")
