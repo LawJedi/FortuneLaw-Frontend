@@ -19,15 +19,15 @@
 
 - **Phone body size is confirmed.** Apple's spec pages (read 2026-12-23) give the iPhone 18 Pro Max and 17 Pro Max the same body: 163.4 x 78.0 x 8.75 mm. The 18 is heavier: 249 g against 233 g. Apple does not publish the camera plateau size or the MagSafe ring position, and the case changes everything the dock touches, so the in-case rows (P1 to P6) stay on the measuring sheet.
 - **Fabric band with a metal G-hook.** No metal mesh and no magnetic clasp, so nothing in the band interferes with the charger. Unhooked, the band is a large, floppy closed loop, so it passes around the watch mount easily and then drapes; the dock needs somewhere tidy for the slack to fall. The hook is the one hard part that can touch the dock, so the spot where the band rests still gets a leather or cork landing.
-- **Gunmetal.** Three honest ways to get it, to be compared in Gate 1: dark-anodized aluminum (light, needs hidden ballast), chemically darkened brass or bronze (heavy, ages), or a dark coating on non-magnetic stainless (heaviest per size, costliest to machine).
+- **Gunmetal.** With everything made in house (decided 2026-12-25), the first choice is chemically darkened brass, sealed with wax or lacquer. Dark aluminum is the alternative, but needs home anodizing or a sprayed coating. Stainless is dropped; the mill is not built for it.
 - **Compact footprint versus "does not tip".** The phone's centre must sit roughly half a phone-length above the base to spin through 360 degrees. A tall mount on a small base tips more easily, so the compact size will be paid for in dense metal. The pull-force readings (T1, T2) set how much.
 - **Layout (preliminary).** Phone at the headboard end, watch at the foot end, AirPods low in front. Reaching across with your right hand, you then never reach over the watch to get the phone, and the phone's StandBy clock is the nearest thing to your eyes. I will show both mirror settings from the in-bed view at Gate 1 before this is fixed.
 - **Measuring order.** With no chargers on hand, fill in the device rows now (P1 to P4, P6, W1 to W3, Q1, Q2). The charger rows, P5, and the pull tests wait until the chargers arrive.
 
-## Gate 1 concept slate (agreed 2026-12-23)
+## Gate 1 concept slate (agreed 2026-12-23, revised 2026-12-25 for in-house fabrication)
 
-1. **Billet, mostly metal.** Base milled from one solid block. Satisfies the brief's "mostly metal" concept.
-2. **Walnut and darkened brass.** Satisfies the brief's "walnut and brass" concept, in the gunmetal tone you asked about.
-3. **Stacked plates (your request).** Base built from flat plates cut by a service such as SendCutSend and bolted together, with cable channels formed by the cutouts. The low-cost option.
+1. **Billet, mostly metal.** Base milled from one solid brass block on the owner's mill. Satisfies the brief's "mostly metal" concept. The most machine time and the most stock.
+2. **Walnut and darkened brass.** Walnut on the Maverick, brass on the mill. Satisfies the brief's "walnut and brass" concept, in the gunmetal tone.
+3. **Stacked plates.** Base built from flat brass bar stock, milled in house and bolted together, with cable channels formed by the cutouts. The least machining.
 
-All three use the same cartridges, so the choice is about the body only.
+All three use the same cartridges, so the choice is about the body only. See `brief_changes.md` for the rules every milled part follows.

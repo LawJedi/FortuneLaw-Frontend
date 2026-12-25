@@ -16,6 +16,21 @@ MIRROR = False          # one switch flips the whole dock left-for-right
 # across -> phone at headboard end, watch at foot end.  Confirm at Gate 1.
 FOOTPRINT_MAX = (200.0, 100.0)  # owner's 'compact' limit, width x depth
 
+# ---- Shop: what the machines can make (docs/shop_inventory.md) --------------
+# Makera A1S ATC, maker's figures read 2026-12-24.  Not yet delivered; every
+# value is re-checked with a calibration cut before a final part depends on it.
+ALL_PARTS_IN_HOUSE = True                 # owner's decision 2026-12-25: no ordered manufacturing
+MILL_WORK_AREA     = (300.0, 150.0, 130.0)  # X, Y, Z with the tool rack fitted
+MILL_PART_MAX      = (280.0, 130.0, 100.0)  # design limit: work area less clamps and cutter length
+MILL_ROTARY_MAX    = (85.0, 180.0)        # diameter, length on the 4th axis, with margin
+MILL_CORNER_R_MIN  = 3.2                  # smallest inside corner, 6 mm cutter
+MILL_CORNER_R_FINE = 1.7                  # smallest inside corner, 1/8 inch cutter
+MILL_POCKET_MAX    = 17.0                 # deepest pocket, 6 mm cutter
+MILL_POCKET_FINE   = 12.0                 # deepest pocket, 1/8 inch cutter
+MILL_TOLERANCE     = 0.05                 # ASSUMPTION for simulations until the calibration cut
+METALS_ALLOWED     = ("brass 360", "aluminum 6061")   # no stainless on this machine
+PRINT_TOLERANCE    = 0.15                 # ASSUMPTION for FDM parts; refined by the Gate 3 coupons
+
 # ---- Phone / AirPods puck (Apple MagSafe Charger) --------------------------
 # Maker-reported, NOT from Apple.  Used for early sketches only; replaced by
 # caliper readings (sheet rows A-L) before any fit dimension depends on them.
