@@ -10,7 +10,7 @@ This replaces the brief's "assume outside machining for finished metal parts" an
 
 What follows from it:
 
-1. **Metal is brass or aluminum.** The mill is built for them. Non-magnetic stainless is dropped.
+1. **Metal near the chargers is brass or aluminum.** Makera says the mill is optimised for these and can also cut steel under suitable conditions. Steel is not planned for the visible parts for a different reason: ordinary steel is magnetic, which the brief bans near the pucks, and the non-magnetic kind (304 or 316 stainless) is not covered by Makera's claim and is the hardest material for a small mill. Ordinary steel remains an option for hidden ballast well away from the pucks.
 2. **Gunmetal is done in house.** First choice is chemically darkened brass, sealed with wax or lacquer. Aluminum would need home anodizing or a sprayed coating, which is more process and more risk.
 3. **Every metal part is designed for the mill**, and Gate 2 gains a "can the mill make it" test. See the rules below.
 4. **Cable channels are open slots closed by a cover.** A mill cannot bore a long hidden passage big enough for a USB-C plug. Channels are cut from one face and closed by the walnut panel or a bolted plate.

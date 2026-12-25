@@ -28,7 +28,7 @@ MILL_CORNER_R_FINE = 1.7                  # smallest inside corner, 1/8 inch cut
 MILL_POCKET_MAX    = 17.0                 # deepest pocket, 6 mm cutter
 MILL_POCKET_FINE   = 12.0                 # deepest pocket, 1/8 inch cutter
 MILL_TOLERANCE     = 0.05                 # ASSUMPTION for simulations until the calibration cut
-METALS_ALLOWED     = ("brass 360", "aluminum 6061")   # no stainless on this machine
+METALS_ALLOWED     = ("brass 360", "aluminum 6061")   # near the pucks. Mild steel: hidden ballast only (magnetic)
 PRINT_TOLERANCE    = 0.15                 # ASSUMPTION for FDM parts; refined by the Gate 3 coupons
 
 # ---- Phone / AirPods puck (Apple MagSafe Charger) --------------------------

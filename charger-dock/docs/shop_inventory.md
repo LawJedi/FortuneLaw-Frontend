@@ -38,8 +38,8 @@ Source: Makera's product page, read 2026-12-24. These are the maker's claims for
 | Work area with rack removed | 300 x 200 x 130 mm | Fallback for a part deeper than 150 mm |
 | Gantry clearance | 120 mm, less the 6 mm bed board | Limits tall parts and tall setups |
 | 4th axis work area | 92 mm diameter x 200 mm long | Round parts such as the phone post and watch pedestal |
-| Spindle | 600 W, up to 24,000 RPM | Brass and aluminum cut well; steel only with care |
-| Materials | Optimised for aluminum, brass, copper | Stainless steel is off the table for this project |
+| Spindle | 600 W, up to 24,000 RPM | Brass and aluminum cut well; steel is slower and harder on cutters |
+| Materials | Maker: optimised for aluminum, brass, copper; steel possible "under appropriate cutting conditions" | Brass for parts near the chargers. Ordinary steel only as hidden ballast, because it is magnetic. Stainless not planned: not covered by the maker's claim |
 | Resolution and runout | 0.01 mm, under 0.01 mm | Real part accuracy is unknown until a test cut |
 | Collets | 1/8 inch standard; 6 mm ordered | Sets cutter sizes, and so the smallest inside corner |
 | Tool changer | 12 tools plus a probe slot | Multi-tool jobs run unattended |
