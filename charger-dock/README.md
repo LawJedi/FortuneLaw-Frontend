@@ -19,4 +19,4 @@ A permanent three-device dock (iPhone, Apple Watch, AirPods) with replaceable, u
 
 Software: Python with build123d. To rebuild the environment: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
 
-Current gate: **1, three concepts delivered; waiting for the owner to pick.**
+Current gate: **1, owner picked Concept B with the phone at the foot end; metal choice open (`docs/gate1_decision.md`).**
