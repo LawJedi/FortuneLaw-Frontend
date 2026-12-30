@@ -56,10 +56,12 @@ A kitchen scale can measure it: put a weight of 2 kg or more on the scale, tape 
 - **Retention.** The MagSafe pucks have a 4.40 mm straight side wall (good for a clamp ring) and a 3.64 mm metal rim (wide enough for a thin front lip). They have no collar, so the cable exit is the only thing that stops a puck turning. The watch puck's rim is only 0.53 mm, so a front lip is not an option there.
 - **Cables.** Channels must pass a 12.43 x 6.6 mm plug, with bends of 15.5 mm radius or more. The watch cable is 84 mm shorter than the MagSafe cables, so it sets the limit: if the dock uses 250 mm of cable inside, 690 mm is left to reach the power strip.
 
-## Open points
+## Open points (owner's answers, 2026-12-30)
 
-1. ~~Phone puck diameter: 55.51 or 55.81?~~ Confirmed 55.51 on 2026-12-30.
-2. AirPods case: 65.86 x 52.17 x 34.00 and 118 g is larger and heavier than a bare case. Is it in a protective cover?
-3. Watch puck: no collar there either?
-4. P7: with the puck snapped on the phone, the distance from the puck's edge to the bottom end of the case.
-5. Magnet pull by the kitchen-scale method, or proceed on the estimates.
+1. Phone puck diameter: confirmed 55.51.
+2. AirPods case: it is in a protective cover. The recess is sized for the case in its cover.
+3. Watch puck: no collar.
+4. P7 (puck edge to the case's bottom end): to come later. Until then the design assumes the worse case, a magnet ring 8 mm above the phone's centre.
+5. Magnet pull: proceed on the estimates (12 N phone, 5 N watch, 5 N AirPods).
+
+Gate 0 is closed. Gate 1 started 2026-12-30.

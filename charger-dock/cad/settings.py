@@ -11,9 +11,11 @@ Rules:
 MEASURE = None
 
 # ---- Layout ---------------------------------------------------------------
-MIRROR = False          # one switch flips the whole dock left-for-right
-# Preliminary (Gate 0 answers): nightstand on owner's LEFT, right hand reaches
-# across -> phone at headboard end, watch at foot end.  Confirm at Gate 1.
+MIRROR = True           # one switch flips the whole dock left-for-right
+# Gate 1 recommendation (nightstand on owner's LEFT): True puts the phone at the
+# foot end and the watch at the headboard end.  Seen from the pillow, all three
+# devices then stay visible in portrait and landscape; with False the phone hides
+# the AirPods and crowds the watch.  This reverses the Gate 0 guess.
 FOOTPRINT_MAX = (200.0, 100.0)  # owner's 'compact' limit, width x depth
 
 # ---- Shop: what the machines can make (docs/shop_inventory.md) --------------
@@ -59,7 +61,7 @@ PUCK_MODEL            = "A3502"  # both MagSafe chargers; on Apple's 25 W list
 WATCH_PUCK_DIA      = 27.65    # measured 2026-12-27; model A3277
 WATCH_PUCK_THICK    = 6.12     # measured
 WATCH_PUCK_WALL_H   = 5.82     # measured
-WATCH_COLLAR_DIA    = MEASURE  # left blank on the sheet; assumed no collar, confirm
+WATCH_COLLAR_DIA    = 0.0      # no collar (owner, 2026-12-30)
 WATCH_COLLAR_LEN    = MEASURE
 WATCH_CABLE_DIA     = 3.1      # measured
 WATCH_COLLAR_OFFSET = MEASURE
@@ -84,12 +86,13 @@ PHONE_H_IN_CASE      = 169.86   # sheet P2, measured
 PHONE_T_IN_CASE      = 13.41    # sheet P3, measured
 CAMERA_PLATEAU_H     = 3.16     # sheet P4, measured: above the case back
 PUCK_TO_PLATEAU_GAP  = 6.72     # sheet P5, measured: puck edge to plateau edge
-PUCK_TO_CASE_BOTTOM  = MEASURE  # NEW (P7): puck edge to the case's bottom end; sets how high the phone must sit
+PUCK_TO_CASE_BOTTOM  = MEASURE  # P7, to come: puck edge to the case's bottom end
+RING_ABOVE_CENTRE_MAX = 8.0     # ASSUMPTION until P7: magnet ring no more than this far above the phone's centre
 PHONE_MASS_G         = 304      # sheet P6, measured
 WATCH_MASS_G         = 75       # sheet W1, measured
 BAND_W               = 25.28    # sheet W2, measured
 BAND_LOOP_REACH      = 109.54   # sheet W3, measured: back of watch to far end of the loose loop
-PODS_CASE_WHT        = (65.86, 52.17, 34.0)   # sheet Q1, measured; larger than a bare case, so probably in a cover (confirm)
+PODS_CASE_WHT        = (65.86, 52.17, 34.0)   # sheet Q1, measured, in its protective cover
 PODS_MASS_G          = 118      # sheet Q2, measured
 SWEEP_CLEARANCE_MIN  = 2.0      # requirement: Gate 2 phone sweep test
 
