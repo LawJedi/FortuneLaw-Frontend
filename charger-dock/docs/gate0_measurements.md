@@ -7,7 +7,7 @@ Transcribed from `gate0_measuring_sheet_filled.jpg`. All sizes in mm. The values
 | | What | Phone puck | AirPods puck | Watch puck |
 |---|---|---|---|---|
 | | Model | A3502 | A3502 | A3277 |
-| A | Diameter | 55.51 (may read 55.81) | 55.51 | 27.65 |
+| A | Diameter | 55.51 (confirmed by owner) | 55.51 | 27.65 |
 | B | Thickness | 4.54 | 4.54 | 6.12 |
 | C | Straight side wall | 4.40 | 4.40 | 5.82 |
 | D, E, G | Collar | none | none | left blank |
@@ -58,7 +58,7 @@ A kitchen scale can measure it: put a weight of 2 kg or more on the scale, tape 
 
 ## Open points
 
-1. Phone puck diameter: 55.51 or 55.81?
+1. ~~Phone puck diameter: 55.51 or 55.81?~~ Confirmed 55.51 on 2026-12-30.
 2. AirPods case: 65.86 x 52.17 x 34.00 and 118 g is larger and heavier than a bare case. Is it in a protective cover?
 3. Watch puck: no collar there either?
 4. P7: with the puck snapped on the phone, the distance from the puck's edge to the bottom end of the case.

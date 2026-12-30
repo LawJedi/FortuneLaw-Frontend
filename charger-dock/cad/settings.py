@@ -40,7 +40,7 @@ PUCK_2024_DIA   = 55.49   # unverified, maker-reported
 PUCK_2024_THICK = 4.53    # unverified, maker-reported
 PUCK_FUTURE_GROWTH = 3.0  # "imaginary puck 3 mm larger" test case (Gate 2)
 
-PHONE_PUCK_DIA        = 55.51    # sheet A, measured 2026-12-27 (phone column may read 55.81; confirm)
+PHONE_PUCK_DIA        = 55.51    # sheet A, measured; owner confirmed 55.51 on 2026-12-30
 PHONE_PUCK_THICK      = 4.54     # sheet B, measured
 PHONE_PUCK_WALL_H     = 4.40     # sheet C, measured: straight part of the side wall
 PHONE_COLLAR_DIA      = 0.0      # sheet D: no collar; the cable leaves the puck directly
