@@ -1,0 +1,27 @@
+{
+ "per_fit": {
+  "MagSafe puck drops into its insert, and is not sloppy": 0.999975,
+  "watch puck drops into its insert, and is not sloppy": 0.99998,
+  "front lip still overlaps the puck rim all round": 1.0,
+  "cartridge body enters the socket bore": 1.0,
+  "watch cartridge enters its bore": 1.0,
+  "three M3 screws line up: insert, cartridge and aluminum socket": 0.9999,
+  "three M3 screws line up on the steel plate (AirPods)": 0.996975,
+  "two M5 bolts line up: steel plate to fin": 1.0,
+  "two M5 bolts line up: steel plate to watch upright": 1.0,
+  "deck screws: fixed pair seats, slotted pair has travel for the walnut": 1.0,
+  "deck clears the fin, upright and AirPods cartridge as the walnut moves": 1.0,
+  "deck clears them front to back": 0.999995,
+  "plug passes the routed channel": 1.0,
+  "insert ring stays inside the camera-plateau limit": 1.0
+ },
+ "all_fits": 0.996825,
+ "sigma": {
+  "print": 0.06,
+  "mill": 0.02,
+  "router": 0.08,
+  "spot_drill": 0.05,
+  "puck": 0.03
+ },
+ "wood_move": 0.75
+}

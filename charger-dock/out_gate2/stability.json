@@ -1,0 +1,60 @@
+{
+ "mass": 5.047632454564508,
+ "cg": [
+  104.71859761194473,
+  48.9715889079828,
+  25.847645134105022
+ ],
+ "cases": {
+  "phone straight off its face -> tips forward": {
+   "holds": 24.24745668786704,
+   "pull": 12.0,
+   "ratio": 2.0206213906555868
+  },
+  "phone straight off its face -> slides": {
+   "holds": 22.603705080687647,
+   "pull": 12.0,
+   "ratio": 1.8836420900573039
+  },
+  "phone slid toward the near end -> tips": {
+   "holds": 45.80655675040495,
+   "pull": 12.0,
+   "ratio": 3.817213062533746
+  },
+  "phone slid toward the middle -> tips": {
+   "holds": 50.34349058799858,
+   "pull": 12.0,
+   "ratio": 4.195290882333215
+  },
+  "phone slid sideways -> slides": {
+   "holds": 24.75863718963891,
+   "pull": 12.0,
+   "ratio": 2.0632197658032427
+  },
+  "phone slid upward -> lifts": {
+   "holds": 49.51727437927782,
+   "pull": 12.0,
+   "ratio": 4.1264395316064855
+  },
+  "watch pulled forward -> tips": {
+   "holds": 32.16100271546131,
+   "pull": 5.0,
+   "ratio": 6.432200543092262
+  },
+  "watch pulled sideways -> tips": {
+   "holds": 62.57394357150808,
+   "pull": 5.0,
+   "ratio": 12.514788714301616
+  },
+  "watch or AirPods -> slides": {
+   "holds": 24.75863718963891,
+   "pull": 5.0,
+   "ratio": 4.951727437927782
+  },
+  "AirPods lifted straight up -> lifts": {
+   "holds": 49.51727437927782,
+   "pull": 5.0,
+   "ratio": 9.903454875855564
+  }
+ }
+}

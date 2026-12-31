@@ -11,6 +11,11 @@ A permanent three-device dock (iPhone, Apple Watch, AirPods) with replaceable, u
 | `docs/gate0_measurements.md` | The filled-in sheet, transcribed, with first calculations |
 | `docs/gate1_concepts.md` | Gate 1: three concepts, numbers, recommendation. Renders in `docs/gate1/` |
 | `cad/concepts.py` | The concept models and their checks |
+| `docs/gate1_decision.md` | Gate 1 decision and the metal options |
+| `docs/gate2_results.md` | Gate 2: the design, all test results, the one failure, costs. Renders in `docs/gate2/` |
+| `cad/dock.py` | The full Gate 2 model |
+| `cad/gate2_tests.py` | The eleven virtual tests |
+| `out_gate2/` | Raw test output |
 | `docs/brief_changes.md` | Decisions that override the brief, such as all fabrication in house |
 | `strip-mount/` | The power strip mount (side project, printed and fit-checked) |
 | `docs/gate0_shopping_list.md` | Chargers and bricks to buy, with links |
@@ -19,4 +24,4 @@ A permanent three-device dock (iPhone, Apple Watch, AirPods) with replaceable, u
 
 Software: Python with build123d. To rebuild the environment: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
 
-Current gate: **1, owner picked Concept B with the phone at the foot end; metal choice open (`docs/gate1_decision.md`).**
+Current gate: **2, full design and virtual tests delivered; waiting for the owner.**

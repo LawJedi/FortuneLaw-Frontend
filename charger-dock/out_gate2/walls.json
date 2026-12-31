@@ -1,0 +1,77 @@
+[
+ {
+  "name": "insert ring wall (MagSafe)",
+  "value": 3.85,
+  "limit": 1.2
+ },
+ {
+  "name": "insert ring wall at a screw scallop",
+  "value": 3.3,
+  "limit": 1.2
+ },
+ {
+  "name": "insert front lip thickness",
+  "value": 0.5,
+  "limit": 0.4
+ },
+ {
+  "name": "insert flange",
+  "value": 1.8,
+  "limit": 1.2
+ },
+ {
+  "name": "insert ring wall (watch)",
+  "value": 2.78,
+  "limit": 1.2
+ },
+ {
+  "name": "fin cable cover",
+  "value": 2.0,
+  "limit": 1.2
+ },
+ {
+  "name": "socket wall",
+  "value": 3.9,
+  "limit": 1.5
+ },
+ {
+  "name": "socket floor",
+  "value": 5.0,
+  "limit": 1.5
+ },
+ {
+  "name": "cartridge rim outside a screw head",
+  "value": 0.65,
+  "limit": 0.5
+ },
+ {
+  "name": "upright wall round the watch bore",
+  "value": 2.9,
+  "limit": 1.5
+ },
+ {
+  "name": "deck skin over the cable channel",
+  "value": 4.5,
+  "limit": 4.0
+ },
+ {
+  "name": "deck web, AirPods hole to watch upright",
+  "value": 4.5,
+  "limit": 4.0
+ },
+ {
+  "name": "deck web, AirPods hole to fin notch",
+  "value": 4.8,
+  "limit": 4.0
+ },
+ {
+  "name": "deck rim in front of the AirPods hole",
+  "value": 5.6,
+  "limit": 4.0
+ },
+ {
+  "name": "deck strip beside the fin notch",
+  "value": 11.2,
+  "limit": 4.0
+ }
+]

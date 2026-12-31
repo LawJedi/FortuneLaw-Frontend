@@ -1,0 +1,290 @@
+[
+ {
+  "test": 1,
+  "name": "Every made part is one valid closed solid",
+  "target": "all",
+  "result": "14 of 14",
+  "margin": "",
+  "verdict": "PASS",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 1,
+  "name": "Thinnest walls against what each process can make",
+  "target": "none below its limit",
+  "result": "tightest: insert front lip thickness 0.50 mm (limit 0.4)",
+  "margin": "+0.10 mm",
+  "verdict": "PASS",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 1,
+  "name": "Can it fail? front lip thinned to 0.2 mm",
+  "target": "must be caught",
+  "result": "1 wall below limit",
+  "margin": "",
+  "verdict": "CAUGHT",
+  "kind": "CHECK"
+ },
+ {
+  "test": 2,
+  "name": "No two parts overlap when assembled (devices on)",
+  "target": "0 overlaps",
+  "result": "0 overlaps",
+  "margin": "",
+  "verdict": "PASS",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 2,
+  "name": "AirPods case still clears everything when put down turned 45 or 90 degrees",
+  "target": "0 overlaps",
+  "result": "0 overlaps",
+  "margin": "",
+  "verdict": "PASS",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 2,
+  "name": "Cables clear every part along their routes",
+  "target": "0 contacts",
+  "result": "0 contacts",
+  "margin": "",
+  "verdict": "PASS",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 2,
+  "name": "Each cartridge lifts straight out without touching the others",
+  "target": "0 collisions",
+  "result": "0 collisions",
+  "margin": "",
+  "verdict": "PASS",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 2,
+  "name": "A hex key reaches every screw (75 mm straight run)",
+  "target": "18 of 18",
+  "result": "18 of 18",
+  "margin": "",
+  "verdict": "PASS",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 2,
+  "name": "Can it fail? watch upright moved 9 mm toward the AirPods",
+  "target": "must be caught",
+  "result": "2 overlaps",
+  "margin": "",
+  "verdict": "CAUGHT",
+  "kind": "CHECK"
+ },
+ {
+  "test": 2,
+  "name": "Can it fail? a deck screw placed under the phone socket",
+  "target": "must be caught",
+  "result": "1 screw blocked",
+  "margin": "",
+  "verdict": "CAUGHT",
+  "kind": "CHECK"
+ },
+ {
+  "test": 4,
+  "name": "Closed band is long enough to sit round the watch mount",
+  "target": "<= 219 mm available",
+  "result": "116 mm needed",
+  "margin": "+104 mm slack",
+  "verdict": "PASS",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 4,
+  "name": "Loop drops over the top of the mount without moving the watch off the puck",
+  "target": "<= 219 mm available",
+  "result": "118 mm needed (mount is 52 x 32 mm, open at the top)",
+  "margin": "+101 mm slack",
+  "verdict": "PASS",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 4,
+  "name": "Can it fail? watch mount widened to 150 mm",
+  "target": "must be caught",
+  "result": "needs 314 of 219 mm",
+  "margin": "",
+  "verdict": "CAUGHT",
+  "kind": "CHECK"
+ },
+ {
+  "test": 5,
+  "name": "Holds at 1.5 times the pull in every direction (dock weighs 5.05 kg; pulls are ESTIMATES)",
+  "target": ">= 1.5 x pull",
+  "result": "weakest: phone straight off its face -> slides: holds 22.6 N against a 12 N pull = 1.88 x",
+  "margin": "+0.38 x",
+  "verdict": "PASS",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 5,
+  "name": "Can it fail? base plate made of aluminum, not steel",
+  "target": "must be caught",
+  "result": "2.42 kg, weakest 0.90 x",
+  "margin": "",
+  "verdict": "CAUGHT",
+  "kind": "CHECK"
+ },
+ {
+  "test": 8,
+  "name": "Heat, best case: hottest touchable metal after one full fast charge in a 25 C room",
+  "target": "<= 45.0 C",
+  "result": "28.3 C (socket 28.3, arm 27.8, base 27.1, watch upright 27.1)",
+  "margin": "+16.7 C",
+  "verdict": "PASS",
+  "kind": "SIMULATED"
+ },
+ {
+  "test": 8,
+  "name": "Heat, worst case: hottest touchable metal after one full fast charge in a 25 C room",
+  "target": "<= 45.0 C",
+  "result": "39.0 C (socket 39.0, arm 36.4, base 34.9, watch upright 35.3)",
+  "margin": "+6.0 C",
+  "verdict": "PASS",
+  "kind": "SIMULATED"
+ },
+ {
+  "test": 8,
+  "name": "Heat, worst case held for ever (cannot happen: the battery fills first)",
+  "target": "information only",
+  "result": "socket would settle at 54.0 C, base at 47.0 C",
+  "margin": "",
+  "verdict": "PASS",
+  "kind": "SIMULATED"
+ },
+ {
+  "test": 8,
+  "name": "Cross-check: simulated base warming against a one-lump hand calculation",
+  "target": "within 30%",
+  "result": "simulated 9.88 C, hand 11.15 C (-11%); even with no cooling at all the charge can only warm the dock 18.2 C",
+  "margin": "+19 points",
+  "verdict": "PASS",
+  "kind": "CHECK"
+ },
+ {
+  "test": 8,
+  "name": "Can it fail? arm made of plastic (conducts 800 times worse)",
+  "target": "must be caught",
+  "result": "socket reaches 82.8 C",
+  "margin": "",
+  "verdict": "CAUGHT",
+  "kind": "CHECK"
+ },
+ {
+  "test": 9,
+  "name": "Cable bend radius everywhere, puck to sleeve",
+  "target": ">= 15.5 mm (5 x 3.1)",
+  "result": "phone 15.5; watch 15.5; pods 37.3 mm",
+  "margin": "-0.0 mm",
+  "verdict": "PASS",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 9,
+  "name": "USB-C plug passes every closed opening",
+  "target": ">= 1.0 mm to spare",
+  "result": "tightest: channel under the deck (watch), 2.20 mm to spare",
+  "margin": "+1.20 mm",
+  "verdict": "PASS",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 9,
+  "name": "Cable left over to reach the power strip",
+  "target": ">= 600 mm",
+  "result": "phone 813; watch 763; pods 928 mm",
+  "margin": "+163 mm",
+  "verdict": "PASS",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 9,
+  "name": "Can it fail? cable guides drawn with an 8 mm bend",
+  "target": "must be caught",
+  "result": "smallest radius 8.0 mm",
+  "margin": "",
+  "verdict": "CAUGHT",
+  "kind": "CHECK"
+ },
+ {
+  "test": 9,
+  "name": "Can it fail? a 12 mm wide channel offered to the plug",
+  "target": "must be caught",
+  "result": "-0.43 mm to spare",
+  "margin": "",
+  "verdict": "CAUGHT",
+  "kind": "CHECK"
+ },
+ {
+  "test": 10,
+  "name": "Fit variation: share of 200,000 simulated builds where every fit works",
+  "target": ">= 99.0%",
+  "result": "99.68% (least certain fit: three M3 screws line up on the steel plate (AirPods), 99.70%)",
+  "margin": "+0.68 points",
+  "verdict": "PASS",
+  "kind": "SIMULATED"
+ },
+ {
+  "test": 10,
+  "name": "Can it fail? insert bore only 0.05 mm larger than the puck",
+  "target": "must be caught",
+  "result": "38.2% of builds fit",
+  "margin": "",
+  "verdict": "CAUGHT",
+  "kind": "CHECK"
+ },
+ {
+  "test": 10,
+  "name": "Can it fail? steel holes drilled by eye, not spotted on the mill",
+  "target": "must be caught",
+  "result": "10.9% of builds fit",
+  "margin": "",
+  "verdict": "CAUGHT",
+  "kind": "CHECK"
+ },
+ {
+  "test": 11,
+  "name": "Future pucks: 2020 puck (55.95 x 5.44 mm), changing only the insert",
+  "target": "fits; body, socket and screws unchanged",
+  "result": "ring wall 3.62 mm, wall at screws 3.07 mm, puck face moves +0.90 mm",
+  "margin": "+1.87 mm",
+  "verdict": "PASS",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 11,
+  "name": "Future pucks: 2024 puck (yours, measured) (55.51 x 4.54 mm), changing only the insert",
+  "target": "fits; body, socket and screws unchanged",
+  "result": "ring wall 3.85 mm, wall at screws 3.30 mm, puck face moves +0.00 mm",
+  "margin": "+2.10 mm",
+  "verdict": "PASS",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 11,
+  "name": "Future pucks: imaginary puck, 3 mm larger (58.51 x 4.54 mm), changing only the insert",
+  "target": "fits; body, socket and screws unchanged",
+  "result": "ring wall 2.35 mm, wall at screws 1.80 mm, puck face moves +0.00 mm",
+  "margin": "+0.60 mm",
+  "verdict": "PASS",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 11,
+  "name": "Can it fail? a puck 9 mm larger",
+  "target": "must be caught",
+  "result": "insert is not one solid; ring wall -0.65; wall at screw -1.20",
+  "margin": "",
+  "verdict": "CAUGHT",
+  "kind": "CHECK"
+ }
+]

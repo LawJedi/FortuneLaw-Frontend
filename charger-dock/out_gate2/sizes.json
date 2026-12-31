@@ -1,0 +1,34 @@
+{
+ "portrait": [
+  200,
+  134,
+  188,
+  33,
+  0
+ ],
+ "landscape": [
+  241,
+  123,
+  147,
+  22,
+  41
+ ],
+ "alone": [
+  200,
+  108.3,
+  141
+ ],
+ "mass": 5.05,
+ "rows": {
+  "steel_plate": 4007,
+  "deck": 68,
+  "fin": 308,
+  "pedestal": 133,
+  "socket_m": 88,
+  "phone_cart": 120,
+  "phone_puck": 22,
+  "pods_cart": 120,
+  "pods_puck": 22,
+  "watch_cart": 41
+ }
+}

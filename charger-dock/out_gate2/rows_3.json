@@ -1,0 +1,47 @@
+[
+ {
+  "test": 3,
+  "name": "Phone in its case clears every part of the dock, the other devices and the table through 360 degrees",
+  "target": ">= 2.00 mm",
+  "result": "2.72 mm (to phone_insert, phone at 300 deg)",
+  "margin": "+0.72 mm",
+  "verdict": "PASS",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 3,
+  "name": "Camera plateau clears the charger's own cable through 360 degrees",
+  "target": ">= 2.00 mm",
+  "result": "-0.41 mm at worst; under 2 mm for 55 deg centred on 180 deg (phone upside down), touching for 25 deg",
+  "margin": "-2.41 mm",
+  "verdict": "FAIL",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 3,
+  "name": "Same, from portrait through either landscape and 45 degrees beyond (0 to 135 and 225 to 360 deg)",
+  "target": ">= 2.00 mm",
+  "result": "6.67 mm",
+  "margin": "+4.67 mm",
+  "verdict": "PASS",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 3,
+  "name": "Gap between the flat back of the case and the cable where it leaves the puck (set by Apple's puck, not by the dock)",
+  "target": "information only",
+  "result": "1.22 mm at every angle",
+  "margin": "",
+  "verdict": "PASS",
+  "kind": "CALCULATED"
+ },
+ {
+  "test": 3,
+  "name": "Can it fail? phone mounted 12 mm lower",
+  "target": "must be caught",
+  "result": "gap 1.37 mm to table",
+  "margin": "",
+  "verdict": "CAUGHT",
+  "kind": "CHECK"
+ }
+]

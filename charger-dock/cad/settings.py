@@ -114,3 +114,61 @@ PHONE_ADAPTER_MIN_W = 30   # Apple 105047: "30W or greater", 15V/2.0A or higher
 WATCH_ADAPTER_MIN_W = 5    # Apple 102454: USB-PD of 5W or greater
 # Apple 122696: multi-port chargers "maximum power output might be reduced"
 # -> default plan is one dedicated port/brick per device.
+
+# =============================================================================
+# GATE 2 DESIGN -- Concept B (walnut deck), option 2 (steel plate, aluminum posts)
+# Owner's decisions 2026-12-30/31.  Un-mirrored coordinates: X along the base,
+# Y front to back, Z up from the table.  MIRROR flips X at the end.
+# =============================================================================
+BASE_L, BASE_D = 200.0, 101.6     # steel bar is 4 inch (101.6) wide as bought; only its length is cut
+CORK_T    = 3.0                   # cork sheet under the plate; hides the button-head bolts
+STEEL_T   = 25.4                  # 1 inch cold-finished steel bar, drilled and tapped only
+DECK_T    = 13.0                  # walnut deck
+DECK_INSET = 6.0                  # steel shows as a step all round; the rear step is the cable tray
+PHONE_TILT = 15.0
+PHONE_X, PHONE_Y = 156.3, 2.0     # magnet-ring centre (un-mirrored); far enough forward that the socket clears an AirPods case behind it
+WATCH_X, WATCH_FACE_Y = 37.0, 30.0
+WATCH_RISE = 34.0                 # watch puck centre above the deck
+WATCH_CASE = (49.0, 44.0, 13.0)   # ESTIMATE from memory; measure the watch to confirm
+PODS_X, PODS_Y = 107.3, 50.8
+
+# Cartridge M (MagSafe puck).  THE FROZEN INTERFACE: body diameter, bolt circle, seat depth.
+# Distances are measured back from the puck's charging face.
+CM_BODY_OD   = 76.0     # frozen
+CM_BOLT_R    = 34.5     # frozen: 3 x M3 on this radius, at 12, 4 and 8 o'clock (leaves room for a puck 3 mm larger)
+CM_HOLE_D    = 3.6      # clearance holes for the M3 screws
+CM_SEAT      = 17.1     # frozen: puck face to the seat the cartridge body lands on
+CM_BODY_T    = 8.0
+CM_BOSS_D    = 55.0     # raised boss under the thermal pad
+CM_FLANGE_T  = 1.8      # insert's flange, clamped by the three screws
+CM_RING_OD   = 63.5     # insert ring round the puck; limited by the camera-plateau sweep
+LIP_T, LIP_OVER = 0.5, 1.2   # thin front lip over the puck's 3.64 mm metal rim (retention option A)
+PAD_T        = 1.0      # replaceable thermal pad behind every puck
+INSERT_CLEAR = 0.30     # insert bore minus puck diameter
+SOCKET_OD    = 84.0     # aluminum socket behind the phone
+SOCKET_BORE  = 76.2
+SOCKET_WALL_TOP = 11.5  # socket wall starts this far behind the puck face
+SOCKET_FLOOR_T  = 5.0
+
+# Cartridge W (watch puck): same idea, smaller
+CW_BODY_OD, CW_BOLT_R, CW_SEAT, CW_BODY_T, CW_BOSS_D, CW_RING_OD = 46.0, 19.6, 18.7, 8.0, 26.0, 33.5
+CW_BORE = 46.2
+
+# Phone arm: a flat "fin" cut from 1.25 inch aluminum plate (a 2D outline, no angled setups)
+FIN_T        = 30.0
+FIN_FACE_DX  = -4.25    # fin's inner face relative to the puck's centre plane
+FIN_TOP_U    = 24.0     # fin top, above the ring centre, measured along the phone
+FIN_TOP_LEN  = 16.0
+FIN_HEEL_Y   = 94.0
+FIN_TOE_Y    = 48.0     # front of the fin's foot
+FIN_KNEE_U   = -50.0    # below the socket the fin's front edge turns back, running just above the deck to the toe
+CABLE_SLOT_W = 5.0
+COVER_T      = 2.0
+PED_W, PED_T = 52.0, 19.05   # watch upright, from 3/4 inch aluminum plate
+BEND_R       = 5 * 3.1  # minimum cable bend radius (requirement: 5 x cable diameter)
+CABLE_Z_IN_PUCK = 2.27  # ESTIMATE: cable centre this far behind the puck face (half the thickness); measure
+
+# Process limits and tolerances used by the Gate 2 tests (ASSUMPTIONS until Gate 3 coupons and the mill's calibration cut)
+MIN_WALL = dict(asa=1.2, asa_flat=0.4, alu=1.5, walnut=4.0)
+TOL_SIGMA = dict(print=0.06, mill=0.02, router=0.08, spot_drill=0.05, puck=0.03)   # one standard deviation, mm
+WOOD_MOVE = 0.75      # walnut deck, +/- mm across its 90 mm width over a Utah year (calculated from 0.27% per 1% moisture, +/-3%)

@@ -1,0 +1,67 @@
+{
+ "fea": {
+  "pull": {
+   "defl": 0.0016931670434615104,
+   "vm_max": 4.05098348980026,
+   "vm_body": 4.05098348980026,
+   "vm_p99": 0.5316425631604896,
+   "nodes": 6039,
+   "tets": 25199,
+   "seat_nodes": 651
+  },
+  "side": {
+   "defl": 0.004440877951385189,
+   "vm_max": 6.094078017628376,
+   "vm_body": 6.094078017628376,
+   "vm_p99": 1.3784267487309076,
+   "nodes": 6039,
+   "tets": 25199,
+   "seat_nodes": 651,
+   "sx_mid_max": 3.2405126965760593
+  },
+  "down": {
+   "defl": 0.0019687806176403463,
+   "vm_max": 3.805061525995184,
+   "vm_body": 3.805061525995184,
+   "vm_p99": 0.7949039015805781,
+   "nodes": 6039,
+   "tets": 25199,
+   "seat_nodes": 651
+  }
+ },
+ "fine": {
+  "side": {
+   "defl": 0.004462632432693464,
+   "vm_max": 6.436622905093964,
+   "vm_body": 6.436622905093964,
+   "vm_p99": 1.3019741051050615,
+   "nodes": 11157,
+   "tets": 49150,
+   "seat_nodes": 1106,
+   "sx_mid_max": 3.340805079933844
+  }
+ },
+ "hand": {
+  "side": {
+   "defl": 0.00399779014249525,
+   "sig_root": 0.5406451945461058
+  },
+  "pull": {
+   "defl": 0.0014934970852109738,
+   "sig_root": 0.352637404486886
+  }
+ },
+ "joints": {
+  "fin foot bolt (M5 in aluminum thread)": 116.14525922323526,
+  "cartridge screw (M3 in 4 mm of aluminum thread)": 108.57344210806325,
+  "insert flange under a screw head (ASA bearing, 40 MPa)": 24.542121809843465,
+  "front lip in bending (ASA, 40 MPa)": 4.844161338910262,
+  "front lip in shear (ASA between layers, 15 MPa)": 26.158471230115413,
+  "socket screw (M5 in aluminum thread)": 203.64793535810364
+ },
+ "stiffness": {
+  "arm": 0.0008925264865386928,
+  "cork": 0.001820815034346604,
+  "pad": 0.004532714648398586
+ }
+}

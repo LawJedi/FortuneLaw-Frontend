@@ -1,0 +1,35 @@
+{
+ "radii": {
+  "phone": 15.499999999998403,
+  "watch": 15.499999999998954,
+  "pods": 37.28273067391538
+ },
+ "openings": [
+  {
+   "name": "watch upright, mouse-hole",
+   "spare": 3.5700000000000003
+  },
+  {
+   "name": "deck slot where the watch cable dives",
+   "spare": 2.5700000000000003
+  },
+  {
+   "name": "channel under the deck (watch)",
+   "spare": 2.2
+  },
+  {
+   "name": "deck notch at the fin's heel (phone)",
+   "spare": 6.4
+  }
+ ],
+ "used": {
+  "phone": 210.99394458644886,
+  "watch": 177.2941962628073,
+  "pods": 95.87155956753458
+ },
+ "left": {
+  "phone": 812.9460554135512,
+  "watch": 762.5058037371927,
+  "pods": 928.0684404324654
+ }
+}

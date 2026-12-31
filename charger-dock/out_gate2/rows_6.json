@@ -1,0 +1,65 @@
+[
+ {
+  "test": 6,
+  "name": "Arm strength: 50 N on the phone puck, in any direction",
+  "target": "safety factor >= 3",
+  "result": "aluminum arm 37 (peak 6.4 MPa); weakest link is the front lip in bending (ASA, 40 MPa): 4.8",
+  "margin": "+1.8",
+  "verdict": "PASS",
+  "kind": "SIMULATED + CALCULATED"
+ },
+ {
+  "test": 6,
+  "name": "Mesh check: peak stress with a finer mesh",
+  "target": "information only",
+  "result": "6.1 MPa at 25199 elements, 6.4 MPa at 49150; deflection 0.0044 vs 0.0045 mm",
+  "margin": "",
+  "verdict": "PASS",
+  "kind": "SIMULATED"
+ },
+ {
+  "test": 7,
+  "name": "Arm stiffness: movement of the phone puck under 10 N",
+  "target": "< 0.50 mm",
+  "result": "0.007 mm (arm 0.0009, cork under the base 0.0018, thermal pad 0.0045)",
+  "margin": "+0.493 mm",
+  "verdict": "PASS",
+  "kind": "SIMULATED + CALCULATED"
+ },
+ {
+  "test": 6,
+  "name": "Cross-check: simulated deflection against the hand calculation",
+  "target": "within 30%",
+  "result": "side: simulated 0.0045 mm, hand 0.0040 mm (+12%); pull: simulated 0.0017 mm, hand 0.0015 mm (+13%)",
+  "margin": "+17 points",
+  "verdict": "PASS",
+  "kind": "CHECK"
+ },
+ {
+  "test": 6,
+  "name": "Cross-check: simulated peak stress against the hand beam stress",
+  "target": "explain any gap over 30%",
+  "result": "simulated peak 6.4 MPa, hand stress at the foot 0.54 MPa",
+  "margin": "",
+  "verdict": "PASS",
+  "kind": "CHECK"
+ },
+ {
+  "test": 7,
+  "name": "Can it fail? arm made of a rubbery plastic (modulus 40 MPa)",
+  "target": "must be caught",
+  "result": "1.55 mm at 10 N",
+  "margin": "",
+  "verdict": "CAUGHT",
+  "kind": "CHECK"
+ },
+ {
+  "test": 6,
+  "name": "Can it fail? front lip thinned to 0.2 mm",
+  "target": "must be caught",
+  "result": "weakest safety factor 0.8",
+  "margin": "",
+  "verdict": "CAUGHT",
+  "kind": "CHECK"
+ }
+]
