@@ -129,7 +129,7 @@ PHONE_TILT = 15.0
 PHONE_X, PHONE_Y = 156.3, 2.0     # magnet-ring centre (un-mirrored); far enough forward that the socket clears an AirPods case behind it
 WATCH_X, WATCH_FACE_Y = 37.0, 30.0
 WATCH_RISE = 34.0                 # watch puck centre above the deck
-WATCH_CASE = (49.0, 44.0, 13.0)   # ESTIMATE from memory; measure the watch to confirm
+WATCH_CASE = (49.0, 44.0, 12.0)   # Apple's published size for the Ultra 3 (watch comparison page, read 2026-12-31)
 PODS_X, PODS_Y = 107.3, 50.8
 
 # Cartridge M (MagSafe puck).  THE FROZEN INTERFACE: body diameter, bolt circle, seat depth.
@@ -166,7 +166,7 @@ CABLE_SLOT_W = 5.0
 COVER_T      = 2.0
 PED_W, PED_T = 52.0, 19.05   # watch upright, from 3/4 inch aluminum plate
 BEND_R       = 5 * 3.1  # minimum cable bend radius (requirement: 5 x cable diameter)
-CABLE_Z_IN_PUCK = 2.27  # ESTIMATE: cable centre this far behind the puck face (half the thickness); measure
+CABLE_Z_IN_PUCK = 2.27  # cable centre behind the puck face: half the thickness; owner confirmed the cable is centred (2026-12-31)
 
 # Process limits and tolerances used by the Gate 2 tests (ASSUMPTIONS until Gate 3 coupons and the mill's calibration cut)
 MIN_WALL = dict(asa=1.2, asa_flat=0.4, alu=1.5, walnut=4.0)

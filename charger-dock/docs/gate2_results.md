@@ -105,7 +105,7 @@ Requirement 7 asks for the camera plateau to clear the dock through a full turn.
 - From portrait through either landscape and 45 degrees beyond, the gap is 6.7 mm.
 - Against the dock itself (everything except Apple's cable) the phone clears by 2.72 mm through the full turn.
 
-The cable's height within the puck is an estimate (half the thickness). If it sits nearer the back of the puck the sector shrinks. Measuring it is on the list below.
+The owner has confirmed the cable is centred in the puck's thickness, which is what the model assumed. See `gate2/plateau_and_cable.png` for a picture of the three positions.
 
 **Options:** (a) accept that the phone cannot be parked upside down; (b) allow a tighter bend at the puck, about 5 mm radius, which risks the cable over years; (c) add a 1 mm spacer ring so the phone sits further off, which costs magnet hold and charging speed. I recommend (a).
 
@@ -161,8 +161,8 @@ The steel holes must be spotted on the mill. Drilled by eye, only about one buil
 
 1. Magnet pull: 12 N phone, 5 N watch, 5 N AirPods.
 2. P7, the puck's position on the phone: taken as up to 8 mm above centre.
-3. Watch case size: 49 x 44 x 13 mm from memory.
-4. Where the cable sits within the puck's thickness: taken as the middle.
+3. ~~Watch case size.~~ Settled 2026-12-31: Apple publishes 49 x 44 x 12 mm for the Ultra 3. The model used 13 mm thick; the 1 mm difference only adds clearance.
+4. ~~Where the cable sits within the puck's thickness.~~ Settled 2026-12-31: the owner confirmed it is centred, as modelled. The sweep result stands.
 5. Friction of 0.5 under the cork.
 6. Mill accuracy and print accuracy, until the calibration cut and the Gate 3 coupons.
 
